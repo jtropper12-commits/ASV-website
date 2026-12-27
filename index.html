@@ -1050,10 +1050,17 @@
 
                 return `
                 <div class="col-start-1 row-start-1 hero-editorial-bg relative overflow-hidden transition-opacity duration-700 ${idx === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}">
-                    <!-- Subtiles 1967-Wasserzeichen im Hintergrund für mehr Tiefe auf breiten Monitoren -->
+                    <!-- Subtiles 1967-Wasserzeichen links im Hintergrund für mehr Tiefe auf breiten Monitoren -->
                     <div aria-hidden="true" class="hidden lg:block pointer-events-none select-none absolute -left-8 bottom-0 font-display font-bold text-[15rem] xl:text-[18rem] leading-none text-white/[0.025] tracking-tighter">
                         1967
                     </div>
+
+                    <!-- Subtiles Vereinswappen-Wasserzeichen rechts im Hintergrund (nur Desktop) -->
+                    <img src="ASV_frei.png"
+                         alt=""
+                         aria-hidden="true"
+                         onerror="handleLogoError(this)"
+                         class="hidden lg:block pointer-events-none select-none absolute -right-12 xl:-right-6 top-1/2 -translate-y-1/2 h-[26rem] xl:h-[34rem] w-auto object-contain opacity-[0.045] grayscale -rotate-6">
 
                     <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8 lg:py-10">
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
