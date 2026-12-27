@@ -76,6 +76,32 @@
         }
 
         /**
+         * Fallback-SVG für das stilisierte Monogramm (ASV_monogramm.png):
+         * Zeigt in der Vorschau das reduzierte S-A-V-Monogramm ohne Schildrand.
+         * Prüft auf GitHub zuerst ASV_monogramm.png und optional auch den Original-Dateinamen.
+         */
+        const SVA_MONOGRAMM_FALLBACK = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">
+                <text x="20" y="42" text-anchor="middle" fill="#000000" font-family="Arial, sans-serif" font-weight="800" font-size="22">S</text>
+                <text x="100" y="42" text-anchor="middle" fill="#000000" font-family="Arial, sans-serif" font-weight="800" font-size="22">V</text>
+                <text x="60" y="96" text-anchor="middle" fill="#000000" font-family="Georgia, serif" font-weight="900" font-size="108">A</text>
+                <text x="30" y="128" text-anchor="middle" fill="#000000" font-family="Arial, sans-serif" font-weight="800" font-size="16" letter-spacing="2">19</text>
+                <polygon points="60,112 69,122 60,132 51,122" fill="#000000"/>
+                <text x="90" y="128" text-anchor="middle" fill="#000000" font-family="Arial, sans-serif" font-weight="800" font-size="16" letter-spacing="2">67</text>
+            </svg>
+        `);
+
+        function handleMonogrammError(img) {
+            if (!img.dataset.triedOrigName) {
+                img.dataset.triedOrigName = 'true';
+                img.src = 'logo_RZ_RGB_final-5-removebg-preview.png';
+                return;
+            }
+            img.onerror = null;
+            img.src = SVA_MONOGRAMM_FALLBACK;
+        }
+
+        /**
          * Fallback-Artwork für Feiertage.jpg:
          * Wird nur in der lokalen Vorschau angezeigt, falls Feiertage.jpg noch nicht
          * auf GitHub liegt. Sobald Feiertage.jpg hochgeladen ist, wird automatisch
@@ -1055,12 +1081,12 @@
                         1967
                     </div>
 
-                    <!-- Subtiles Vereinswappen-Wasserzeichen rechts im Hintergrund (nur Desktop) -->
-                    <img src="ASV_frei.png"
+                    <!-- Subtiles stilisiertes S-A-V Monogramm rechts im Hintergrund (nur Desktop, automatisch in Weiß) -->
+                    <img src="ASV_monogramm.png"
                          alt=""
                          aria-hidden="true"
-                         onerror="handleLogoError(this)"
-                         class="hidden lg:block pointer-events-none select-none absolute -right-12 xl:-right-6 top-1/2 -translate-y-1/2 h-[26rem] xl:h-[34rem] w-auto object-contain opacity-[0.045] grayscale -rotate-6">
+                         onerror="handleMonogrammError(this)"
+                         class="hidden lg:block pointer-events-none select-none absolute -right-10 xl:-right-4 top-1/2 -translate-y-1/2 h-[25rem] xl:h-[32rem] w-auto object-contain brightness-0 invert opacity-[0.045] -rotate-6">
 
                     <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8 lg:py-10">
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
