@@ -223,7 +223,8 @@
             }
         }
         header.is-scrolled .header-logo-img {
-            height: 2.35rem;
+            height: 2.65rem;
+            transform: translateY(0);
         }
 
         /* Animierter, schräg angeschnittener schwarzer Hover-Balken für Navigationspunkte */
@@ -243,9 +244,19 @@
             transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .nav-link-dynamic:hover::after,
+        .nav-link-dynamic.is-active::after,
         .nav-dropdown:hover > .nav-link-dynamic::after,
         .nav-dropdown:focus-within > .nav-link-dynamic::after {
             transform: scaleX(1) skewX(-22deg);
+        }
+
+        /* Edler Hero-Hintergrund mit subtilem Licht-Glow für mehr Plastizität */
+        .hero-editorial-bg {
+            background-color: #0D0D0D;
+            background-image:
+                radial-gradient(circle at 76% 48%, rgba(255, 213, 70, 0.11) 0%, rgba(255, 213, 70, 0.03) 34%, transparent 66%),
+                radial-gradient(circle at 14% 22%, rgba(255, 255, 255, 0.04) 0%, transparent 48%),
+                linear-gradient(135deg, #131313 0%, #0D0D0D 100%);
         }
 
         /* Desktop Dropdown-Menü */
@@ -335,31 +346,31 @@
          1. STICKY HEADER & NAVIGATION (GELB #FFD546 MIT TRIKOT-EFFEKT)
     ========================================================== -->
     <header id="mainHeader" class="sticky top-0 z-50 header-jersey-bg text-svaBlack border-b-2 border-svaBlack">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
             <div class="header-inner flex items-center justify-between">
 
-                <!-- Links: Vereinswappen (ASV_frei.png) + Schriftzug -->
-                <a href="#home" class="flex items-center gap-3 group flex-shrink-0">
+                <!-- Links: Größeres, leicht überlappendes Vereinswappen (ASV_frei.png) + Schriftzug -->
+                <a href="#home" class="flex items-center gap-3.5 group flex-shrink-0">
                     <img src="ASV_frei.png"
                          alt="SV Allerheiligen Wappen"
                          onerror="handleLogoError(this)"
-                         class="header-logo-img h-11 md:h-13 w-auto object-contain transition-all duration-300 group-hover:scale-105 drop-shadow-xs">
+                         class="header-logo-img h-12 md:h-[4.25rem] md:translate-y-2 w-auto object-contain transition-all duration-300 group-hover:scale-105 drop-shadow-[0_6px_12px_rgba(0,0,0,0.28)] relative z-10">
                     <div class="leading-none">
-                        <span class="font-display text-lg md:text-xl font-bold tracking-wider block text-svaBlack">SV ALLERHEILIGEN</span>
-                        <span class="text-[10px] tracking-[0.22em] text-svaBlack/75 uppercase font-semibold">Seit 1967</span>
+                        <span class="font-display text-xl md:text-2xl font-bold tracking-wider block text-svaBlack">SV ALLERHEILIGEN</span>
+                        <span class="text-[10px] md:text-[11px] tracking-[0.24em] text-svaBlack/80 uppercase font-bold">Seit 1967</span>
                     </div>
                 </a>
 
-                <!-- Mitte/Rechts: Desktop Navigation -->
-                <nav class="hidden lg:flex items-center space-x-7" aria-label="Hauptnavigation">
-                    <!-- 1. Home -->
-                    <a href="#home" class="nav-link-dynamic text-xs font-bold tracking-[0.14em] uppercase text-svaBlack py-2">
+                <!-- Mitte/Rechts: Kräftigere Desktop Navigation mit aktivem Menüpunkt -->
+                <nav class="hidden lg:flex items-center space-x-8 xl:space-x-9" aria-label="Hauptnavigation">
+                    <!-- 1. Home (Standardmäßig aktiv markiert) -->
+                    <a href="#home" class="nav-link-dynamic is-active text-[13px] xl:text-sm font-bold tracking-[0.13em] uppercase text-svaBlack py-2.5">
                         Home
                     </a>
 
                     <!-- 2. Unser Verein (Dropdown) -->
                     <div class="relative nav-dropdown">
-                        <button type="button" class="nav-link-dynamic flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase text-svaBlack py-2 cursor-pointer">
+                        <button type="button" class="nav-link-dynamic flex items-center gap-1.5 text-[13px] xl:text-sm font-bold tracking-[0.13em] uppercase text-svaBlack py-2.5 cursor-pointer">
                             Unser Verein
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.5" d="M6 9l6 6 6-6"/></svg>
                         </button>
@@ -375,7 +386,7 @@
 
                     <!-- 3. Unsere Teams (Dropdown) -->
                     <div class="relative nav-dropdown">
-                        <button type="button" class="nav-link-dynamic flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase text-svaBlack py-2 cursor-pointer">
+                        <button type="button" class="nav-link-dynamic flex items-center gap-1.5 text-[13px] xl:text-sm font-bold tracking-[0.13em] uppercase text-svaBlack py-2.5 cursor-pointer">
                             Unsere Teams
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.5" d="M6 9l6 6 6-6"/></svg>
                         </button>
@@ -388,18 +399,18 @@
                     </div>
 
                     <!-- 4. Sponsoren -->
-                    <a href="#sponsoren" class="nav-link-dynamic text-xs font-bold tracking-[0.14em] uppercase text-svaBlack py-2">
+                    <a href="#sponsoren" class="nav-link-dynamic text-[13px] xl:text-sm font-bold tracking-[0.13em] uppercase text-svaBlack py-2.5">
                         Sponsoren
                     </a>
 
                     <!-- 5. Unser Nachwuchs -->
-                    <a href="#nachwuchs" class="nav-link-dynamic text-xs font-bold tracking-[0.14em] uppercase text-svaBlack py-2">
+                    <a href="#nachwuchs" class="nav-link-dynamic text-[13px] xl:text-sm font-bold tracking-[0.13em] uppercase text-svaBlack py-2.5">
                         Unser Nachwuchs
                     </a>
 
                     <!-- 6. Kontakt (Dropdown) -->
                     <div class="relative nav-dropdown">
-                        <button type="button" class="nav-link-dynamic flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase text-svaBlack py-2 cursor-pointer">
+                        <button type="button" class="nav-link-dynamic flex items-center gap-1.5 text-[13px] xl:text-sm font-bold tracking-[0.13em] uppercase text-svaBlack py-2.5 cursor-pointer">
                             Kontakt
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.5" d="M6 9l6 6 6-6"/></svg>
                         </button>
@@ -485,10 +496,10 @@
         <div id="slidesContainer" class="grid relative w-full"></div>
 
         <!-- Slider-Steuerung (5 Fortschrittsbalken + Buttons sauber unter dem Bild) -->
-        <div class="relative z-20 border-t border-white/15 bg-svaDark/95">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+        <div class="relative z-20 border-t border-white/10 bg-svaDark/95">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-3.5 sm:py-4 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
                 <!-- 5 Indikatoren (01 - 05) -->
-                <div id="slideIndicators" class="grid grid-cols-5 gap-2 sm:gap-3 w-full lg:w-3/4"></div>
+                <div id="slideIndicators" class="grid grid-cols-5 gap-2.5 sm:gap-4 w-full lg:w-3/4"></div>
 
                 <!-- Pause / Zurück / Vor -->
                 <div class="flex items-center gap-2 self-end lg:self-auto">
@@ -1038,10 +1049,14 @@
                     : (slide.weihnachtsfeierNum ? `handleWeihnachtsfeierError(this, ${slide.weihnachtsfeierNum})` : "this.style.display='none'");
 
                 return `
-                <div class="col-start-1 row-start-1 transition-opacity duration-700 ${idx === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}"
-                     style="background: linear-gradient(135deg, #141414 0%, #0D0D0D 100%);">
-                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-14">
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <div class="col-start-1 row-start-1 hero-editorial-bg relative overflow-hidden transition-opacity duration-700 ${idx === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}">
+                    <!-- Subtiles 1967-Wasserzeichen im Hintergrund für mehr Tiefe auf breiten Monitoren -->
+                    <div aria-hidden="true" class="hidden lg:block pointer-events-none select-none absolute -left-8 bottom-0 font-display font-bold text-[15rem] xl:text-[18rem] leading-none text-white/[0.025] tracking-tighter">
+                        1967
+                    </div>
+
+                    <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8 lg:py-10">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
                             <!-- Textbereich links (auf Mobile unter dem Bild) -->
                             <div class="lg:col-span-5 order-2 lg:order-1">
                                 <div class="flex flex-wrap items-center gap-3 mb-4">
@@ -1050,22 +1065,27 @@
                                     </span>
                                     ${slide.date ? `<span class="text-xs font-semibold tracking-[0.18em] text-neutral-300 uppercase">${slide.date}</span>` : ''}
                                 </div>
-                                <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.06] mb-4">
+                                <h1 class="font-display text-3xl sm:text-4xl xl:text-[2.85rem] font-bold text-white leading-[1.12] tracking-wide mb-4">
                                     ${slide.title}
                                 </h1>
-                                <p class="text-sm sm:text-base text-neutral-300 leading-relaxed mb-7">
+                                <p class="text-sm sm:text-base text-neutral-300 leading-relaxed mb-6 max-w-xl">
                                     ${slide.subtitle}
                                 </p>
-                                <button onclick="heroSlides[${idx}].ctaAction()" class="bg-svaYellow text-svaBlack font-display font-bold text-sm tracking-widest px-7 py-3.5 rounded-xs hover:bg-white transition-colors cursor-pointer">
+                                <button onclick="heroSlides[${idx}].ctaAction()" class="bg-svaYellow text-svaBlack font-display font-bold text-sm tracking-widest px-7 py-3.5 rounded-xs hover:bg-white transition-colors cursor-pointer shadow-lg">
                                     ${slide.ctaText} &rarr;
                                 </button>
                             </div>
 
-                            <!-- Bildbereich rechts im exakten 1920x1358 Verhältnis (kein Abschneiden / kein Zoom) -->
+                            <!-- Bildbereich rechts im exakten 1920x1358 Verhältnis (ohne grauen Kasten-Rahmen, mit gelbem Akzentbalken) -->
                             <div class="lg:col-span-7 order-1 lg:order-2">
-                                <div class="relative aspect-[1920/1358] w-full overflow-hidden border border-white/15 bg-svaBlack shadow-2xl">
-                                    <img src="${slide.img}" alt="${slide.title}" onerror="${onerrorAttr}" class="w-full h-full object-cover object-center">
-                                    ${slide.credit ? `<span class="absolute bottom-3 right-3 bg-svaBlack/85 text-white text-[11px] font-medium tracking-wider px-3 py-1 border border-white/15">Foto: ${slide.credit}</span>` : ''}
+                                <div class="relative aspect-[1920/1358] w-full bg-svaBlack shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
+                                    <!-- Markanter gelber Eck-Akzent links unten -->
+                                    <span class="pointer-events-none absolute -left-1.5 bottom-0 w-1.5 h-20 sm:h-24 bg-svaYellow z-20"></span>
+                                    <span class="pointer-events-none absolute -left-1.5 bottom-0 h-1.5 w-20 sm:w-24 bg-svaYellow z-20"></span>
+                                    <div class="w-full h-full overflow-hidden">
+                                        <img src="${slide.img}" alt="${slide.title}" onerror="${onerrorAttr}" class="w-full h-full object-cover object-center">
+                                    </div>
+                                    ${slide.credit ? `<span class="absolute bottom-3 right-3 bg-svaBlack/85 text-white text-[11px] font-medium tracking-wider px-3 py-1">Foto: ${slide.credit}</span>` : ''}
                                 </div>
                             </div>
                         </div>
@@ -1621,8 +1641,8 @@
             const num = idx + 1;
             return {
                 num,
-                title: `Weihnachtsfeier 2026 – Bild ${num}`,
-                desc: `Weihnachtsfeier des SV Allerheiligen • Datei: W1 (${num})`,
+                title: 'Weihnachtsfeier 2026',
+                desc: 'Weihnachtsfeier des SV Allerheiligen',
                 credit: '© DI Johann Stückler',
                 img: `W1 (${num}).jpg`,
                 isWeihnachtsfeier: true
