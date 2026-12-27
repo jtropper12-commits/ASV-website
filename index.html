@@ -128,6 +128,47 @@
             img.onerror = null;
             img.src = FEIERTAGE_FALLBACK;
         }
+
+        /**
+         * Platzhalter-SVG für die 27 Weihnachtsfeier-Fotos W1 (1) bis W1 (27):
+         * Zeigt in der Vorschau (oder solange ein Foto noch nicht hochgeladen ist)
+         * exakt den erwarteten Dateinamen sowie das Fotografen-Copyright an.
+         */
+        function createWeihnachtsfeierPlaceholder(num) {
+            return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1358">
+                    <defs>
+                        <linearGradient id="wfBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#1A1A1A"/>
+                            <stop offset="100%" stop-color="#0D0D0D"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="1920" height="1358" fill="url(#wfBg)"/>
+                    <rect x="64" y="64" width="1792" height="1230" fill="none" stroke="#FFD546" stroke-opacity="0.28" stroke-width="4"/>
+                    <text x="960" y="510" text-anchor="middle" fill="#FFD546" font-family="Arial, sans-serif" font-weight="700" font-size="44" letter-spacing="10">WEIHNACHTSFEIER 2026 • SV ALLERHEILIGEN</text>
+                    <text x="960" y="715" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="185">W1 (${num})</text>
+                    <text x="960" y="835" text-anchor="middle" fill="#A3A3A3" font-family="Arial, sans-serif" font-size="40">Platzhalter – erwartet Datei: W1 (${num}).jpg</text>
+                    <rect x="650" y="960" width="620" height="74" fill="#FFD546"/>
+                    <text x="960" y="1010" text-anchor="middle" fill="#0D0D0D" font-family="Arial, sans-serif" font-weight="700" font-size="34" letter-spacing="3">© DI JOHANN STÜCKLER</text>
+                </svg>
+            `);
+        }
+
+        /**
+         * Robuste Bild-Prüfung für W1 (1) bis W1 (27):
+         * Testet automatisch .jpg -> .JPG -> .png -> .jpeg und fällt sonst auf den Platzhalter zurück.
+         */
+        function handleWeihnachtsfeierError(img, num) {
+            const step = Number(img.dataset.tryStep || 0);
+            const extensions = ['.JPG', '.png', '.PNG', '.jpeg'];
+            if (step < extensions.length) {
+                img.dataset.tryStep = String(step + 1);
+                img.src = `W1 (${num})${extensions[step]}`;
+                return;
+            }
+            img.onerror = null;
+            img.src = createWeihnachtsfeierPlaceholder(num);
+        }
     </script>
 
     <style>
@@ -734,7 +775,31 @@
             </div>
 
             <!-- Bildergalerie Raster -->
-            <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            <div id="galerie" class="scroll-mt-24">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <!-- Album-Umschalter -->
+                    <div class="inline-flex border border-svaBlack bg-white self-start">
+                        <button id="albumBtnWeihnachten" onclick="setGalleryAlbum('weihnachtsfeier')" class="px-5 py-2.5 font-display text-xs sm:text-sm font-bold tracking-wider bg-svaBlack text-svaYellow transition-colors cursor-pointer">
+                            WEIHNACHTSFEIER 2026 (27 FOTOS)
+                        </button>
+                        <button id="albumBtnVerein" onclick="setGalleryAlbum('verein')" class="px-5 py-2.5 font-display text-xs sm:text-sm font-bold tracking-wider bg-white text-svaBlack hover:bg-svaGray transition-colors cursor-pointer">
+                            IMPRESSIONEN (6 FOTOS)
+                        </button>
+                    </div>
+
+                    <!-- Copyright-Hinweis Fotograf -->
+                    <div id="galleryCreditBadge" class="inline-flex items-center gap-2 bg-svaGray border border-svaBorder px-4 py-2 text-xs">
+                        <span class="w-2 h-2 bg-svaYellow inline-block"></span>
+                        <span class="text-neutral-600 uppercase tracking-wider">Fotos:</span>
+                        <strong class="text-svaBlack tracking-wide">&copy; DI Johann Stückler</strong>
+                    </div>
+                </div>
+
+                <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+                <!-- Button zum Aufklappen aller 27 Fotos -->
+                <div id="galleryMoreWrap" class="mt-8 text-center"></div>
+            </div>
         </div>
     </section>
 
@@ -855,6 +920,7 @@
         <div class="text-center max-w-2xl mx-auto">
             <h3 id="lightboxTitle" class="font-display text-xl text-white tracking-wide"></h3>
             <p id="lightboxDesc" class="text-xs sm:text-sm text-neutral-400 mt-1"></p>
+            <p id="lightboxCredit" class="text-xs font-semibold tracking-widest uppercase text-svaYellow mt-2"></p>
         </div>
     </div>
 
@@ -915,6 +981,18 @@
                 shortLabel: '01 / Frohe Weihnachten'
             },
             {
+                tag: 'VEREIN • BILDERGALERIE',
+                date: 'DEZEMBER 2026',
+                title: 'WEIHNACHTSFEIER DES SV ALLERHEILIGEN – ALLE 27 FOTOS',
+                subtitle: 'Gemeinsamer Jahresausklang in gelb-schwarzer Familie: Die schönsten Momente unserer Weihnachtsfeier in der großen Fotogalerie.',
+                ctaText: 'BERICHT & 27 FOTOS',
+                ctaAction: () => openNewsModal(2),
+                img: 'W1 (22).jpg',
+                weihnachtsfeierNum: 22,
+                credit: '© DI Johann Stückler',
+                shortLabel: '02 / Weihnachtsfeier'
+            },
+            {
                 tag: 'KAMPFMANNSCHAFT I • SV ALLERHEILIGEN',
                 date: 'SAISON 2026/27',
                 title: 'FLUTLICHT-ATMOSPHÄRE IM SPORTSTADION',
@@ -922,7 +1000,7 @@
                 ctaText: 'SPIELINFOS ANSEHEN',
                 ctaAction: () => openMatchdayModal('sva'),
                 img: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1800&q=80',
-                shortLabel: '02 / Kampfmannschaft I'
+                shortLabel: '03 / Kampfmannschaft I'
             },
             {
                 tag: 'KAMPFMANNSCHAFT II • JUNGE GALLIER',
@@ -932,7 +1010,7 @@
                 ctaText: 'ZUM KADER',
                 ctaAction: () => jumpToTeam('gallier'),
                 img: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1800&q=80',
-                shortLabel: '03 / Junge Gallier'
+                shortLabel: '04 / Junge Gallier'
             },
             {
                 tag: 'UNSER NACHWUCHS',
@@ -942,17 +1020,7 @@
                 ctaText: 'MEHR ZUM NACHWUCHS',
                 ctaAction: () => document.getElementById('nachwuchs').scrollIntoView({ behavior: 'smooth' }),
                 img: 'https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1800&q=80',
-                shortLabel: '04 / Nachwuchs'
-            },
-            {
-                tag: 'UNSER STADION',
-                date: 'SEIT 1967',
-                title: 'HEIMAT DES ASV: SPORTSTADION ALLERHEILIGEN',
-                subtitle: 'Modernes Flutlicht, überdachte Tribüne und gelebte Gastfreundschaft – ein Fußballerlebnis für die ganze Familie.',
-                ctaText: 'STADION-INFOS',
-                ctaAction: () => openClubModal('stadion'),
-                img: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1800&q=80',
-                shortLabel: '05 / Sportstadion'
+                shortLabel: '05 / Nachwuchs'
             }
         ];
 
@@ -964,7 +1032,12 @@
             const container = document.getElementById('slidesContainer');
             const indicators = document.getElementById('slideIndicators');
 
-            container.innerHTML = heroSlides.map((slide, idx) => `
+            container.innerHTML = heroSlides.map((slide, idx) => {
+                const onerrorAttr = slide.isFeiertage
+                    ? 'handleFeiertageError(this)'
+                    : (slide.weihnachtsfeierNum ? `handleWeihnachtsfeierError(this, ${slide.weihnachtsfeierNum})` : "this.style.display='none'");
+
+                return `
                 <div class="col-start-1 row-start-1 transition-opacity duration-700 ${idx === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}"
                      style="background: linear-gradient(135deg, #141414 0%, #0D0D0D 100%);">
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-14">
@@ -990,14 +1063,16 @@
 
                             <!-- Bildbereich rechts im exakten 1920x1358 Verhältnis (kein Abschneiden / kein Zoom) -->
                             <div class="lg:col-span-7 order-1 lg:order-2">
-                                <div class="aspect-[1920/1358] w-full overflow-hidden border border-white/15 bg-svaBlack shadow-2xl">
-                                    <img src="${slide.img}" alt="${slide.title}" onerror="${slide.isFeiertage ? 'handleFeiertageError(this)' : "this.style.display='none'"}" class="w-full h-full object-cover object-center">
+                                <div class="relative aspect-[1920/1358] w-full overflow-hidden border border-white/15 bg-svaBlack shadow-2xl">
+                                    <img src="${slide.img}" alt="${slide.title}" onerror="${onerrorAttr}" class="w-full h-full object-cover object-center">
+                                    ${slide.credit ? `<span class="absolute bottom-3 right-3 bg-svaBlack/85 text-white text-[11px] font-medium tracking-wider px-3 py-1 border border-white/15">Foto: ${slide.credit}</span>` : ''}
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            `).join('');
+            `;
+            }).join('');
 
             indicators.innerHTML = heroSlides.map((slide, idx) => `
                 <button onclick="goToSlide(${idx})" class="text-left group cursor-pointer focus:outline-none">
@@ -1089,6 +1164,20 @@
             },
             {
                 id: 2,
+                category: 'Verein',
+                date: '20.12.2026',
+                fullDate: '20. Dezember 2026',
+                readTime: '1 Min. Lesezeit • 27 Fotos',
+                title: 'STIMMUNGSVOLLE WEIHNACHTSFEIER DES SV ALLERHEILIGEN',
+                excerpt: 'Gemeinsam ließen Spieler, Trainer, Funktionäre, Sponsoren und Freunde das Vereinsjahr 2026 festlich ausklingen. Alle 27 Fotos von DI Johann Stückler findet ihr in der Galerie.',
+                content: 'In festlicher und herzlich-familiärer Atmosphäre blickte die gesamte SV-Allerheiligen-Familie bei der gemeinsamen Weihnachtsfeier auf ein ereignisreiches Fußballjahr 2026 zurück.\n\nObmann, Trainer und Funktionäre nutzten den Abend, um sich bei allen Helferinnen und Helfern, Sponsoren sowie den Spielerinnen und Spielern für den großartigen Zusammenhalt im gesamten Verein zu bedanken.\n\nEin besonderer Dank gilt Fotograf DI Johann Stückler, der die schönsten Augenblicke des Abends in 27 stimmungsvollen Bildern festgehalten hat.',
+                img: 'W1 (22).jpg',
+                weihnachtsfeierNum: 22,
+                credit: '© DI Johann Stückler',
+                hasWeihnachtsfeierGallery: true
+            },
+            {
+                id: 3,
                 category: 'Kampfmannschaft',
                 date: '14.12.2026',
                 fullDate: '14. Dezember 2026',
@@ -1099,7 +1188,7 @@
                 img: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=80'
             },
             {
-                id: 3,
+                id: 4,
                 category: 'Junge Gallier',
                 date: '10.12.2026',
                 fullDate: '10. Dezember 2026',
@@ -1110,7 +1199,7 @@
                 img: 'https://images.unsplash.com/photo-1518604666860-9ed391f76460?auto=format&fit=crop&w=900&q=80'
             },
             {
-                id: 4,
+                id: 5,
                 category: 'Nachwuchs',
                 date: '05.12.2026',
                 fullDate: '05. Dezember 2026',
@@ -1121,6 +1210,12 @@
                 img: 'https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=900&q=80'
             }
         ];
+
+        function getNewsOnerror(article) {
+            if (article.isFeiertage) return 'handleFeiertageError(this)';
+            if (article.weihnachtsfeierNum) return `handleWeihnachtsfeierError(this, ${article.weihnachtsfeierNum})`;
+            return "this.style.display='none'";
+        }
 
         function renderNews(filter = 'Alle') {
             const grid = document.getElementById('newsGrid');
@@ -1135,8 +1230,9 @@
             let html = `
                 <article onclick="openNewsModal(${featured.id})" class="editorial-card group cursor-pointer border border-svaBorder bg-white hover:border-svaBlack transition-colors">
                     <div class="editorial-img-wrap aspect-[1920/1358] relative">
-                        <img src="${featured.img}" alt="${featured.title}" onerror="${featured.isFeiertage ? 'handleFeiertageError(this)' : "this.style.display='none'"}" class="w-full h-full object-cover object-center">
+                        <img src="${featured.img}" alt="${featured.title}" onerror="${getNewsOnerror(featured)}" class="w-full h-full object-cover object-center">
                         <span class="absolute top-4 left-4 bg-svaYellow text-svaBlack font-display text-xs font-bold tracking-widest px-3 py-1">${featured.category}</span>
+                        ${featured.credit ? `<span class="absolute bottom-3 right-3 bg-svaBlack/80 text-white text-[10px] tracking-wider px-2.5 py-1">Foto: ${featured.credit}</span>` : ''}
                     </div>
                     <div class="p-6 sm:p-8">
                         <span class="text-xs font-medium text-neutral-500 uppercase tracking-wider">${featured.date}</span>
@@ -1151,8 +1247,9 @@
                 html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">` + rest.map(a => `
                     <article onclick="openNewsModal(${a.id})" class="editorial-card group cursor-pointer border border-svaBorder bg-white hover:border-svaBlack transition-colors flex flex-col">
                         <div class="editorial-img-wrap aspect-[1920/1358] relative">
-                            <img src="${a.img}" alt="${a.title}" onerror="${a.isFeiertage ? 'handleFeiertageError(this)' : "this.style.display='none'"}" class="w-full h-full object-cover object-center">
+                            <img src="${a.img}" alt="${a.title}" onerror="${getNewsOnerror(a)}" class="w-full h-full object-cover object-center">
                             <span class="absolute top-3 left-3 bg-svaBlack text-svaYellow font-display text-[11px] font-bold tracking-widest px-2.5 py-0.5">${a.category}</span>
+                            ${a.credit ? `<span class="absolute bottom-2 right-2 bg-svaBlack/80 text-white text-[10px] tracking-wider px-2 py-0.5">${a.credit}</span>` : ''}
                         </div>
                         <div class="p-5 flex-1 flex flex-col justify-between">
                             <div>
@@ -1204,10 +1301,37 @@
             const a = newsArticles.find(x => x.id === id);
             if (!a) return;
             const paragraphs = a.content.split('\n\n');
+
+            // Falls der Artikel eine Bildergalerie hat (Weihnachtsfeier), direkte Foto-Vorschau einblenden
+            const galleryPreviewHTML = a.hasWeihnachtsfeierGallery ? `
+                <div class="mt-8 p-5 bg-svaGray border border-svaBorder">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <h3 class="font-display text-lg font-bold text-svaBlack">BILDERGALERIE WEIHNACHTSFEIER (27 FOTOS)</h3>
+                        <span class="text-xs font-semibold text-neutral-600">Fotos: &copy; DI Johann Stückler</span>
+                    </div>
+                    <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 mb-4">
+                        ${[22, 1, 2, 3, 4, 5].map(num => `
+                            <button onclick="openWeihnachtsfeierFromModal(${num - 1})" class="aspect-[1920/1358] overflow-hidden border border-svaBorder hover:border-svaBlack cursor-pointer bg-svaBlack">
+                                <img src="W1 (${num}).jpg" alt="Weihnachtsfeier Bild ${num}" onerror="handleWeihnachtsfeierError(this, ${num})" class="w-full h-full object-cover hover:scale-105 transition-transform">
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="openWeihnachtsfeierFromModal(21)" class="bg-svaYellow text-svaBlack font-display font-bold text-xs tracking-widest px-5 py-2.5 hover:bg-svaBlack hover:text-svaYellow transition-colors cursor-pointer">
+                            VOLLBILD-DIASHOW STARTEN (27 FOTOS) &rarr;
+                        </button>
+                        <button onclick="jumpToWeihnachtsfeierGallery()" class="border border-svaBlack text-svaBlack font-display font-bold text-xs tracking-widest px-5 py-2.5 hover:bg-svaBlack hover:text-white transition-colors cursor-pointer">
+                            ZUR GALERIE-ÜBERSICHT
+                        </button>
+                    </div>
+                </div>
+            ` : '';
+
             document.getElementById('modalSubtitle').textContent = `${a.category.toUpperCase()} • ${a.fullDate || a.date}`;
             document.getElementById('modalContent').innerHTML = `
-                <div class="editorial-img-wrap aspect-[1920/1358] mb-6 border border-svaBorder -mx-6 -mt-6 sm:-mx-8 sm:-mt-8">
-                    <img src="${a.img}" alt="${a.title}" onerror="${a.isFeiertage ? 'handleFeiertageError(this)' : "this.style.display='none'"}" class="w-full h-full object-cover object-center">
+                <div class="editorial-img-wrap aspect-[1920/1358] mb-6 border border-svaBorder -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 relative">
+                    <img src="${a.img}" alt="${a.title}" onerror="${getNewsOnerror(a)}" class="w-full h-full object-cover object-center">
+                    ${a.credit ? `<span class="absolute bottom-3 right-3 bg-svaBlack/85 text-white text-xs tracking-wider px-3 py-1">Foto: ${a.credit}</span>` : ''}
                 </div>
                 <div class="flex flex-wrap items-center gap-3 text-xs uppercase tracking-widest text-neutral-500 mb-3">
                     <span class="bg-svaYellow text-svaBlack font-display font-bold px-2.5 py-0.5 tracking-widest">${a.category}</span>
@@ -1222,6 +1346,7 @@
                         : `<p>${p}</p>`
                     ).join('')}
                 </div>
+                ${galleryPreviewHTML}
                 <div class="mt-8 pt-5 border-t border-svaBorder flex flex-wrap items-center justify-between gap-3">
                     <button onclick="copyArticleLink(this)" class="px-4 py-2.5 border border-svaBlack text-xs font-bold uppercase tracking-widest text-svaBlack hover:bg-svaBlack hover:text-svaYellow transition-colors cursor-pointer">
                         LINK KOPIEREN
@@ -1232,6 +1357,20 @@
                 </div>
             `;
             openGenericModal();
+        }
+
+        function openWeihnachtsfeierFromModal(index) {
+            closeGenericModal();
+            setGalleryAlbum('weihnachtsfeier');
+            openLightbox(index);
+        }
+
+        function jumpToWeihnachtsfeierGallery() {
+            closeGenericModal();
+            setGalleryAlbum('weihnachtsfeier');
+            showAllGalleryPhotos = true;
+            renderGallery();
+            document.getElementById('galerie').scrollIntoView({ behavior: 'smooth' });
         }
 
         /* ---------------------------------------------------------
@@ -1476,9 +1615,21 @@
         }
 
         /* ---------------------------------------------------------
-           7. BILDERGALERIE & LIGHTBOX
+           7. BILDERGALERIE & LIGHTBOX (INKL. 27 FOTOS WEIHNACHTSFEIER)
         --------------------------------------------------------- */
-        const galleryItems = [
+        const weihnachtsfeierItems = Array.from({ length: 27 }, (_, idx) => {
+            const num = idx + 1;
+            return {
+                num,
+                title: `Weihnachtsfeier 2026 – Bild ${num}`,
+                desc: `Weihnachtsfeier des SV Allerheiligen • Datei: W1 (${num})`,
+                credit: '© DI Johann Stückler',
+                img: `W1 (${num}).jpg`,
+                isWeihnachtsfeier: true
+            };
+        });
+
+        const vereinGalleryItems = [
             { title: 'Flutlicht-Heimspiel', desc: 'Abendstimmung im Sportstadion Allerheiligen.', img: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=80' },
             { title: 'Torjubel der Kampfmannschaft', desc: 'Emotionen pur nach dem Treffer im Derby.', img: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=80' },
             { title: 'Unser Nachwuchs im Einsatz', desc: 'Teamgeist und Leidenschaft bei unseren Jugendturnieren.', img: 'https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1200&q=80' },
@@ -1487,22 +1638,67 @@
             { title: 'Abschlusstraining', desc: 'Volle Konzentration vor dem Spieltags-Wochenende.', img: 'https://images.unsplash.com/photo-1518604666860-9ed391f76460?auto=format&fit=crop&w=1200&q=80' }
         ];
 
+        const galleryAlbums = {
+            weihnachtsfeier: weihnachtsfeierItems,
+            verein: vereinGalleryItems
+        };
+
+        let activeGalleryAlbum = 'weihnachtsfeier';
+        let showAllGalleryPhotos = false;
         let currentLightboxIndex = 0;
 
+        function setGalleryAlbum(albumKey) {
+            activeGalleryAlbum = albumKey;
+            showAllGalleryPhotos = false;
+
+            document.getElementById('albumBtnWeihnachten').className = albumKey === 'weihnachtsfeier'
+                ? 'px-5 py-2.5 font-display text-xs sm:text-sm font-bold tracking-wider bg-svaBlack text-svaYellow transition-colors cursor-pointer'
+                : 'px-5 py-2.5 font-display text-xs sm:text-sm font-bold tracking-wider bg-white text-svaBlack hover:bg-svaGray transition-colors cursor-pointer';
+
+            document.getElementById('albumBtnVerein').className = albumKey === 'verein'
+                ? 'px-5 py-2.5 font-display text-xs sm:text-sm font-bold tracking-wider bg-svaBlack text-svaYellow transition-colors cursor-pointer'
+                : 'px-5 py-2.5 font-display text-xs sm:text-sm font-bold tracking-wider bg-white text-svaBlack hover:bg-svaGray transition-colors cursor-pointer';
+
+            document.getElementById('galleryCreditBadge').classList.toggle('hidden', albumKey !== 'weihnachtsfeier');
+            renderGallery();
+        }
+
+        function toggleShowAllGallery() {
+            showAllGalleryPhotos = !showAllGalleryPhotos;
+            renderGallery();
+        }
+
         function renderGallery() {
-            document.getElementById('galleryGrid').innerHTML = galleryItems.map((item, idx) => `
-                <div onclick="openLightbox(${idx})" class="editorial-card group cursor-pointer relative aspect-[4/3] editorial-img-wrap border border-svaBorder">
-                    <img src="${item.img}" alt="${item.title}" loading="lazy" onerror="this.style.display='none'" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
-                    <div class="absolute bottom-0 inset-x-0 p-5 flex items-end justify-between">
+            const items = galleryAlbums[activeGalleryAlbum];
+            const visibleCount = (activeGalleryAlbum === 'weihnachtsfeier' && !showAllGalleryPhotos) ? 9 : items.length;
+            const visibleItems = items.slice(0, visibleCount);
+
+            document.getElementById('galleryGrid').innerHTML = visibleItems.map((item, idx) => `
+                <div onclick="openLightbox(${idx})" class="editorial-card group cursor-pointer relative aspect-[1920/1358] editorial-img-wrap border border-svaBorder">
+                    <img src="${item.img}" alt="${item.title}" loading="lazy" onerror="${item.isWeihnachtsfeier ? `handleWeihnachtsfeierError(this, ${item.num})` : "this.style.display='none'"}" class="w-full h-full object-cover object-center">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent opacity-75 group-hover:opacity-95 transition-opacity"></div>
+                    ${item.isWeihnachtsfeier ? `<span class="absolute top-3 left-3 bg-svaBlack/85 text-svaYellow font-display text-xs font-bold tracking-widest px-2.5 py-0.5">${String(item.num).padStart(2, '0')} / 27</span>` : ''}
+                    <div class="absolute bottom-0 inset-x-0 p-4 sm:p-5 flex items-end justify-between">
                         <div>
-                            <span class="font-display text-lg font-bold text-white block leading-tight">${item.title}</span>
-                            <span class="text-xs text-neutral-300 line-clamp-1 mt-0.5">${item.desc}</span>
+                            <span class="font-display text-base sm:text-lg font-bold text-white block leading-tight">${item.title}</span>
+                            <span class="text-[11px] text-neutral-300 line-clamp-1 mt-0.5">${item.credit ? `Foto: ${item.credit}` : item.desc}</span>
                         </div>
                         <span class="w-8 h-8 bg-svaYellow text-svaBlack flex items-center justify-center flex-shrink-0 ml-3 opacity-0 group-hover:opacity-100 transition-opacity font-bold text-sm">+</span>
                     </div>
                 </div>
             `).join('');
+
+            const moreWrap = document.getElementById('galleryMoreWrap');
+            if (activeGalleryAlbum === 'weihnachtsfeier') {
+                moreWrap.innerHTML = `
+                    <button onclick="toggleShowAllGallery()" class="bg-svaBlack text-svaYellow border border-svaBlack font-display font-bold text-sm tracking-widest px-7 py-3.5 hover:bg-svaYellow hover:text-svaBlack transition-colors cursor-pointer">
+                        ${showAllGalleryPhotos ? 'WENIGER FOTOS ANZEIGEN ↑' : 'ALLE 27 FOTOS ANZEIGEN (18 WEITERE) ↓'}
+                    </button>
+                    <p class="text-xs text-neutral-500 mt-3">Alle Aufnahmen der Weihnachtsfeier: <strong>&copy; DI Johann Stückler</strong></p>
+                `;
+            } else {
+                moreWrap.innerHTML = '';
+            }
         }
 
         function openLightbox(index) {
@@ -1513,15 +1709,31 @@
         }
 
         function updateLightboxContent() {
-            const item = galleryItems[currentLightboxIndex];
-            document.getElementById('lightboxImg').src = item.img;
+            const items = galleryAlbums[activeGalleryAlbum];
+            const item = items[currentLightboxIndex];
+            const imgEl = document.getElementById('lightboxImg');
+            delete imgEl.dataset.tryStep;
+            imgEl.onerror = item.isWeihnachtsfeier ? function() { handleWeihnachtsfeierError(this, item.num); } : null;
+            imgEl.src = item.img;
+            imgEl.alt = item.title;
             document.getElementById('lightboxTitle').textContent = item.title;
             document.getElementById('lightboxDesc').textContent = item.desc;
-            document.getElementById('lightboxCounter').textContent = `${currentLightboxIndex + 1} / ${galleryItems.length}`;
+            document.getElementById('lightboxCredit').textContent = item.credit ? `Foto: ${item.credit}` : '';
+            document.getElementById('lightboxCounter').textContent = `${currentLightboxIndex + 1} / ${items.length}`;
         }
 
-        function nextLightbox(e) { if (e) e.stopPropagation(); currentLightboxIndex = (currentLightboxIndex + 1) % galleryItems.length; updateLightboxContent(); }
-        function prevLightbox(e) { if (e) e.stopPropagation(); currentLightboxIndex = (currentLightboxIndex - 1 + galleryItems.length) % galleryItems.length; updateLightboxContent(); }
+        function nextLightbox(e) {
+            if (e) e.stopPropagation();
+            const items = galleryAlbums[activeGalleryAlbum];
+            currentLightboxIndex = (currentLightboxIndex + 1) % items.length;
+            updateLightboxContent();
+        }
+        function prevLightbox(e) {
+            if (e) e.stopPropagation();
+            const items = galleryAlbums[activeGalleryAlbum];
+            currentLightboxIndex = (currentLightboxIndex - 1 + items.length) % items.length;
+            updateLightboxContent();
+        }
         function closeLightbox() { document.getElementById('lightboxModal').classList.remove('open'); document.body.style.overflow = ''; }
 
         /* ---------------------------------------------------------
