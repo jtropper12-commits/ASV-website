@@ -1040,6 +1040,8 @@
            3. LIVE-COUNTDOWNS FÜR BEIDE KAMPFMANNSCHAFTEN
         --------------------------------------------------------- */
         const match1Date = new Date(Date.now() + (4 * 24 * 60 * 60 + 18 * 60 * 60 + 30 * 60) * 1000);
+        const match2Date = new Date(Date.now() + (5 * 24 * 60 * 60 + 15 * 60 * 60 + 30 * 60) * 1000);
+
         function updateSingleCountdown(targetDate, dId, hId, mId, sId) {
             const diff = Math.max(0, targetDate.getTime() - Date.now());
             const d = Math.floor(diff / (1000 * 60 * 60 * 24));
