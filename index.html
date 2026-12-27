@@ -119,6 +119,12 @@
         `);
 
         function handleFeiertageError(img) {
+            // Falls die Datei auf GitHub kleingeschrieben liegt, zuerst feiertage.png testen
+            if (!img.dataset.triedLower) {
+                img.dataset.triedLower = 'true';
+                img.src = 'feiertage.png';
+                return;
+            }
             img.onerror = null;
             img.src = FEIERTAGE_FALLBACK;
         }
@@ -904,7 +910,7 @@
                 subtitle: 'Ein ereignisreiches Jahr 2026 neigt sich dem Ende zu. Wir bedanken uns herzlich bei allen Fans, Mitgliedern, Sponsoren und Ehrenamtlichen.',
                 ctaText: 'BERICHT LESEN',
                 ctaAction: () => openNewsModal(1),
-                img: 'Feiertage.jpg',
+                img: 'Feiertage.png',
                 isFeiertage: true,
                 shortLabel: '01 / Frohe Weihnachten'
             },
@@ -1074,7 +1080,7 @@
                 title: 'FROHE WEIHNACHTEN UND EINEN GUTEN RUTSCH INS NEUE JAHR!',
                 excerpt: 'Ein ereignisreiches Jahr 2026 neigt sich dem Ende zu. Wir möchten uns herzlich bei euch allen bedanken – für eure treue Unterstützung und den unermüdlichen Einsatz.',
                 content: 'Liebe Fans, Mitglieder, Sponsoren und Freunde des SV Allerheiligen,\n\nein ereignisreiches Jahr 2026 neigt sich dem Ende zu. Wir möchten uns herzlich bei euch allen bedanken – für eure treue Unterstützung und den unermüdlichen Einsatz aller Ehrenamtlichen, Trainer und Spieler vom Nachwuchs bis zu den Kampfmannschaften.\n\nWir wünschen euch und euren Familien frohe, besinnliche Feiertage sowie Gesundheit, Glück und einen guten Rutsch ins Jahr 2027!\n\nWir freuen uns darauf, euch schon bald wieder im Sportstadion Allerheiligen begrüßen zu dürfen.',
-                img: 'Feiertage.jpg',
+                img: 'Feiertage.png',
                 isFeiertage: true
             },
             {
