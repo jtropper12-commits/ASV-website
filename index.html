@@ -195,6 +195,91 @@
             img.onerror = null;
             img.src = createWeihnachtsfeierPlaceholder(num);
         }
+
+        /**
+         * Erzeugt saubere Dateinamen für Spielerfotos (z. B. "Marino Hamer" -> "marino-hamer").
+         */
+        function slugifyPlayerName(name) {
+            return name
+                .toLowerCase()
+                .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '');
+        }
+
+        /**
+         * Stilvoller Portrait-Platzhalter für Spielerfotos, solange das echte Foto
+         * noch nicht im Ordner "spieler/" auf GitHub liegt.
+         */
+        function createPlayerPhotoFallback(name, num) {
+            const initials = name.split(/[\s-]+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+            return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460">
+                    <defs>
+                        <radialGradient id="pBg" cx="50%" cy="32%" r="72%">
+                            <stop offset="0%" stop-color="#262626"/>
+                            <stop offset="100%" stop-color="#0D0D0D"/>
+                        </radialGradient>
+                    </defs>
+                    <rect width="400" height="460" fill="url(#pBg)"/>
+                    ${num ? `<text x="372" y="88" text-anchor="end" fill="#FFD546" fill-opacity="0.16" font-family="Arial, sans-serif" font-weight="900" font-size="78">${num}</text>` : ''}
+                    <!-- Dezente Spieler-Silhouette -->
+                    <circle cx="200" cy="170" r="64" fill="#323232"/>
+                    <path d="M84 415 C84 318 134 268 200 268 C266 268 316 318 316 415 Z" fill="#2B2B2B"/>
+                    <!-- Gelber Trikot-Kragenakzent -->
+                    <path d="M168 273 L200 302 L232 273" fill="none" stroke="#FFD546" stroke-width="5"/>
+                    <text x="200" y="188" text-anchor="middle" fill="#FFD546" fill-opacity="0.65" font-family="Arial, sans-serif" font-weight="800" font-size="38" letter-spacing="2">${initials}</text>
+                    <rect x="0" y="454" width="400" height="6" fill="#FFD546" fill-opacity="0.7"/>
+                </svg>
+            `);
+        }
+
+        function handlePlayerPhotoError(img, slug, name, num) {
+            const step = Number(img.dataset.tryStep || 0);
+            const extensions = ['.JPG', '.png', '.PNG', '.jpeg'];
+            if (step < extensions.length) {
+                img.dataset.tryStep = String(step + 1);
+                img.src = `spieler/${slug}${extensions[step]}`;
+                return;
+            }
+            img.onerror = null;
+            img.src = createPlayerPhotoFallback(name, num);
+        }
+
+        /**
+         * Platzhalter für das Mannschaftsfoto im Kader-Detailfenster.
+         * Erkennt automatisch mannschaftsfoto.jpg / Mannschaftsfoto.jpg / .png auf GitHub.
+         */
+        function createTeamPhotoFallback() {
+            return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+                    <defs>
+                        <linearGradient id="tmBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#1E1E1E"/>
+                            <stop offset="100%" stop-color="#0D0D0D"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="1600" height="900" fill="url(#tmBg)"/>
+                    <rect x="44" y="44" width="1512" height="812" fill="none" stroke="#FFD546" stroke-opacity="0.3" stroke-width="3"/>
+                    <text x="800" y="365" text-anchor="middle" fill="#FFD546" font-family="Arial, sans-serif" font-weight="700" font-size="34" letter-spacing="9">SAISON 2026/27 • SV ALLERHEILIGEN &amp; JUNGE GALLIER</text>
+                    <text x="800" y="475" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="96" letter-spacing="4">MANNSCHAFTSFOTO</text>
+                    <text x="800" y="555" text-anchor="middle" fill="#A3A3A3" font-family="Arial, sans-serif" font-size="30">Platzhalter – erwartet Datei: mannschaftsfoto.jpg</text>
+                </svg>
+            `);
+        }
+
+        function handleTeamPhotoError(img) {
+            const step = Number(img.dataset.tryStep || 0);
+            const candidates = ['Mannschaftsfoto.jpg', 'mannschaftsfoto.png', 'Mannschaftsfoto.png', 'mannschaftsfoto.JPG'];
+            if (step < candidates.length) {
+                img.dataset.tryStep = String(step + 1);
+                img.src = candidates[step];
+                return;
+            }
+            img.onerror = null;
+            img.src = createTeamPhotoFallback();
+        }
     </script>
 
     <style>
@@ -890,14 +975,14 @@
          MODALS (UNIVERSAL-MODAL & VOLLBILD-LIGHTBOX)
     ========================================================== -->
     <div id="genericModal" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'genericModal')">
-        <div id="genericModalPanel" class="modal-panel bg-white text-svaBlack w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-svaBlack shadow-2xl">
-            <div class="sticky top-0 z-10 bg-svaBlack text-white px-6 py-4 flex items-center justify-between border-b border-svaBorderDark">
+        <div id="genericModalPanel" class="modal-panel bg-white text-svaBlack w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden border border-svaBlack shadow-2xl">
+            <div class="flex-shrink-0 z-30 bg-svaBlack text-white px-6 py-4 flex items-center justify-between border-b border-svaBorderDark">
                 <span id="modalSubtitle" class="font-display text-xs tracking-[0.2em] text-svaYellow uppercase">SV ALLERHEILIGEN</span>
                 <button onclick="closeGenericModal()" class="text-neutral-400 hover:text-svaYellow transition-colors p-1 cursor-pointer" aria-label="Schließen">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
-            <div id="modalContent" class="p-6 sm:p-8"></div>
+            <div id="modalContent" class="p-6 sm:p-8 overflow-y-auto flex-1 bg-white"></div>
         </div>
     </div>
 
@@ -1543,13 +1628,24 @@
         }
 
         function renderKaderCard(p, compact = false) {
+            const slug = slugifyPlayerName(p.name);
+            const safeName = p.name.replace(/'/g, "\\'");
             return `
-                <div class="bg-svaBlack text-white border border-svaBorderDark hover:border-svaYellow transition-all duration-300 ${compact ? 'p-4' : 'p-5'} relative overflow-hidden">
-                    ${p.num ? `<span class="font-display ${compact ? 'text-5xl' : 'text-6xl'} font-bold text-white/10 absolute -right-1 -bottom-3 select-none">${p.num}</span>` : ''}
-                    <span class="inline-block bg-svaYellow text-svaBlack font-display text-[11px] font-bold tracking-widest px-2.5 py-0.5 ${compact ? 'mb-2' : 'mb-3'}">
-                        ${p.num ? `#${p.num} • ` : ''}${p.pos}
-                    </span>
-                    <h3 class="font-display ${compact ? 'text-lg' : 'text-xl'} font-bold tracking-wide text-white relative z-10">${p.name}</h3>
+                <div class="editorial-card bg-svaBlack text-white border border-svaBorderDark hover:border-svaYellow transition-all duration-300 overflow-hidden flex flex-col">
+                    <div class="editorial-img-wrap aspect-[4/4.4] w-full relative bg-svaDark border-b border-svaBorderDark">
+                        <img src="spieler/${slug}.jpg"
+                             alt="${p.name}"
+                             loading="lazy"
+                             onerror="handlePlayerPhotoError(this, '${slug}', '${safeName}', '${p.num}')"
+                             class="w-full h-full object-cover object-top">
+                        ${p.num ? `<span class="absolute top-2.5 right-2.5 bg-svaBlack/85 border border-svaYellow/50 text-svaYellow font-display text-sm font-bold tracking-wider px-2.5 py-0.5">#${p.num}</span>` : ''}
+                    </div>
+                    <div class="${compact ? 'p-3.5' : 'p-4'} relative overflow-hidden flex-1 flex flex-col justify-between">
+                        <span class="inline-block self-start bg-svaYellow text-svaBlack font-display text-[10px] sm:text-[11px] font-bold tracking-widest px-2 py-0.5 mb-2">
+                            ${p.pos}
+                        </span>
+                        <h3 class="font-display ${compact ? 'text-base sm:text-lg' : 'text-lg sm:text-xl'} font-bold tracking-wide text-white leading-snug">${p.name}</h3>
+                    </div>
                 </div>
             `;
         }
@@ -1593,8 +1689,24 @@
                     </div>
                     <span id="modalKaderCount" class="font-display text-xs font-bold tracking-widest bg-svaGray border border-svaBorder px-3 py-1.5 text-svaBlack self-start sm:self-auto"></span>
                 </div>
+
+                <!-- Mannschaftsfoto im Kader-Detailfenster -->
+                <div class="mb-6 bg-svaBlack border border-svaBlack overflow-hidden">
+                    <div class="aspect-[16/9] w-full relative overflow-hidden bg-svaDark">
+                        <img src="mannschaftsfoto.jpg"
+                             alt="Mannschaftsfoto SV Allerheiligen Saison 2026/27"
+                             onerror="handleTeamPhotoError(this)"
+                             class="w-full h-full object-cover object-center">
+                        <span class="pointer-events-none absolute left-0 bottom-0 w-1.5 h-16 bg-svaYellow"></span>
+                    </div>
+                    <div class="px-4 py-2.5 bg-svaBlack text-white flex items-center justify-between gap-3 border-t border-svaBorderDark">
+                        <span class="font-display text-xs tracking-widest text-svaYellow uppercase">MANNSCHAFTSFOTO SAISON 2026/27</span>
+                        <span class="text-[11px] text-neutral-400">SV Allerheiligen &amp; Junge Gallier</span>
+                    </div>
+                </div>
+
                 <div id="modalKaderFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar mb-6"></div>
-                <div id="modalKaderGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5"></div>
+                <div id="modalKaderGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5"></div>
             `;
             renderModalKader(modalKaderPos);
             openGenericModal(true);
@@ -2009,10 +2121,12 @@
 
         function openGenericModal(wide = false) {
             const panel = document.getElementById('genericModalPanel');
+            const content = document.getElementById('modalContent');
             if (panel) {
                 panel.classList.toggle('max-w-4xl', wide);
                 panel.classList.toggle('max-w-2xl', !wide);
             }
+            if (content) content.scrollTop = 0;
             document.getElementById('genericModal').classList.add('open');
             document.body.style.overflow = 'hidden';
         }
