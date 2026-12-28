@@ -297,48 +297,40 @@
             letter-spacing: 0.02em;
         }
 
-        /* Dynamischer Header mit subtilem Trikot-Effekt (Diagonal-Streifen & Lichtglanz) */
-        .header-jersey-bg {
-            background-color: #FFD546;
-            background-image:
-                linear-gradient(125deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 42%, rgba(13, 13, 13, 0.05) 100%),
-                repeating-linear-gradient(
-                    -45deg,
-                    rgba(13, 13, 13, 0.055) 0px,
-                    rgba(13, 13, 13, 0.055) 10px,
-                    transparent 10px,
-                    transparent 24px
-                );
-            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        /* Header Konzept 2: Modern Dark & Yellow Accent – flach, edel & ohne Stauchung beim Scrollen */
+        .header-dark-modern {
+            background-color: rgba(15, 15, 15, 0.98);
+            backdrop-filter: blur(10px);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
         }
 
-        /* Sticky-Header Shrink-Effekt beim Scrollen */
+        /* Entspannte Bauhöhe mit genügend Luft für Wappen & zweizeiligen Vereinsnamen */
         .header-inner {
             height: 4.75rem;
             transition: height 0.28s cubic-bezier(0.16, 1, 0.3, 1);
         }
         @media (min-width: 768px) {
             .header-inner {
-                height: 5.5rem;
+                height: 5.25rem;
             }
         }
         header.is-scrolled {
-            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.28);
+            background-color: rgba(13, 13, 13, 0.96);
+            box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
         }
         header.is-scrolled .header-inner {
-            height: 3.85rem;
+            height: 4.35rem;
         }
         @media (min-width: 768px) {
             header.is-scrolled .header-inner {
-                height: 4.25rem;
+                height: 4.65rem;
             }
         }
         header.is-scrolled .header-logo-img {
-            height: 2.65rem;
-            transform: translateY(0);
+            height: 2.75rem;
         }
 
-        /* Animierter, schräg angeschnittener schwarzer Hover-Balken für Navigationspunkte */
+        /* Animierter gelber Hover- und Aktiv-Balken für Navigationspunkte */
         .nav-link-dynamic {
             position: relative;
         }
@@ -348,17 +340,17 @@
             left: 0;
             bottom: 0;
             width: 100%;
-            height: 3px;
-            background-color: #0D0D0D;
-            transform: scaleX(0) skewX(-22deg);
+            height: 2.5px;
+            background-color: #FFD546;
+            transform: scaleX(0);
             transform-origin: left center;
-            transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .nav-link-dynamic:hover::after,
         .nav-link-dynamic.is-active::after,
         .nav-dropdown:hover > .nav-link-dynamic::after,
         .nav-dropdown:focus-within > .nav-link-dynamic::after {
-            transform: scaleX(1) skewX(-22deg);
+            transform: scaleX(1);
         }
 
         /* Edler Hero-Hintergrund mit subtilem Licht-Glow für mehr Plastizität */
@@ -454,26 +446,26 @@
 <body id="home" class="antialiased selection:bg-svaYellow selection:text-svaBlack">
 
     <!-- =========================================================
-         1. STICKY HEADER (GELB #FFD546 MIT TRIKOT-EFFEKT & NAVIGATION)
+         1. STICKY HEADER (KONZEPT 2: MODERN DARK & YELLOW ACCENT)
     ========================================================== -->
-    <header id="mainHeader" class="sticky top-0 z-40 header-jersey-bg border-b-2 border-svaBlack">
+    <header id="mainHeader" class="sticky top-0 z-40 header-dark-modern border-b-[3px] border-svaYellow">
         <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
             <div class="header-inner flex items-center justify-between gap-4">
 
-                <!-- Vereinswappen (leicht überlappend) & gleichrangiger Vereinsname -->
-                <a href="#home" class="flex items-center gap-3 sm:gap-3.5 group flex-shrink-0">
+                <!-- Vereinswappen & gleichrangiger Vereinsname (Weiß / Gelb) -->
+                <a href="#home" class="flex items-center gap-3 sm:gap-4 group flex-shrink-0">
                     <img src="ASV_frei.png"
                          alt="SV OGET Pflanzenschutz Raiffeisen Allerheiligen Wappen"
                          onerror="handleLogoError(this)"
-                         class="header-logo-img h-12 sm:h-14 md:h-[4.25rem] w-auto object-contain translate-y-1.5 sm:translate-y-2 drop-shadow-[0_4px_10px_rgba(0,0,0,0.28)] transition-all duration-300 group-hover:scale-105">
+                         class="header-logo-img h-11 sm:h-12 md:h-[3.25rem] w-auto object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] transition-all duration-300 group-hover:scale-105">
                     <div class="leading-none">
-                        <span class="font-display text-sm sm:text-base xl:text-lg font-bold tracking-wider text-svaBlack block leading-[1.08]">
+                        <span class="font-display text-sm sm:text-base xl:text-[1.08rem] font-bold tracking-wider text-white block leading-[1.15]">
                             SV OGET PFLANZENSCHUTZ
                         </span>
-                        <span class="font-display text-sm sm:text-base xl:text-lg font-bold tracking-wider text-svaBlack block leading-[1.08]">
+                        <span class="font-display text-sm sm:text-base xl:text-[1.08rem] font-bold tracking-wider text-svaYellow block leading-[1.15]">
                             RAIFFEISEN ALLERHEILIGEN
                         </span>
-                        <span class="text-[10px] font-bold tracking-[0.22em] text-svaBlack/75 uppercase block mt-0.5">
+                        <span class="text-[10px] font-semibold tracking-[0.22em] text-neutral-400 uppercase block mt-1">
                             SEIT 1967
                         </span>
                     </div>
@@ -481,18 +473,18 @@
 
                 <!-- Desktop-Navigation -->
                 <nav class="hidden lg:flex items-center gap-6 xl:gap-8" aria-label="Hauptnavigation">
-                    <a href="#home" class="nav-link-dynamic is-active font-display text-sm font-bold tracking-[0.14em] text-svaBlack py-2">
+                    <a href="#home" class="nav-link-dynamic is-active font-display text-sm font-bold tracking-[0.14em] text-svaYellow py-2 transition-colors">
                         HOME
                     </a>
 
                     <!-- Dropdown: Unser Verein -->
                     <div class="nav-dropdown relative">
-                        <button type="button" class="nav-link-dynamic font-display text-sm font-bold tracking-[0.14em] text-svaBlack py-2 inline-flex items-center gap-1 cursor-pointer">
+                        <button type="button" class="nav-link-dynamic font-display text-sm font-bold tracking-[0.14em] text-neutral-100 hover:text-svaYellow py-2 inline-flex items-center gap-1 cursor-pointer transition-colors">
                             UNSER VEREIN
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.5" d="M6 9l6 6 6-6"/></svg>
+                            <svg class="w-3.5 h-3.5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.5" d="M6 9l6 6 6-6"/></svg>
                         </button>
-                        <div class="nav-dropdown-menu absolute left-0 top-full pt-2 w-56 z-50">
-                            <div class="bg-svaBlack text-white border-t-2 border-svaYellow shadow-2xl py-2">
+                        <div class="nav-dropdown-menu absolute left-0 top-full pt-2.5 w-56 z-50">
+                            <div class="bg-svaDark text-white border border-svaBorderDark border-t-2 border-t-svaYellow shadow-2xl py-2">
                                 <button onclick="openClubModal('leitbild')" class="w-full text-left px-5 py-2.5 text-xs font-semibold tracking-wider uppercase hover:bg-svaYellow hover:text-svaBlack transition-colors cursor-pointer">Unser Leitbild</button>
                                 <button onclick="openClubModal('stadion')" class="w-full text-left px-5 py-2.5 text-xs font-semibold tracking-wider uppercase hover:bg-svaYellow hover:text-svaBlack transition-colors cursor-pointer">Unser Stadion</button>
                                 <button onclick="openClubModal('funktionaere')" class="w-full text-left px-5 py-2.5 text-xs font-semibold tracking-wider uppercase hover:bg-svaYellow hover:text-svaBlack transition-colors cursor-pointer">Unsere Funktionäre</button>
@@ -503,34 +495,34 @@
 
                     <!-- Dropdown: Unsere Teams -->
                     <div class="nav-dropdown relative">
-                        <button type="button" class="nav-link-dynamic font-display text-sm font-bold tracking-[0.14em] text-svaBlack py-2 inline-flex items-center gap-1 cursor-pointer">
+                        <button type="button" class="nav-link-dynamic font-display text-sm font-bold tracking-[0.14em] text-neutral-100 hover:text-svaYellow py-2 inline-flex items-center gap-1 cursor-pointer transition-colors">
                             UNSERE TEAMS
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.5" d="M6 9l6 6 6-6"/></svg>
+                            <svg class="w-3.5 h-3.5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.5" d="M6 9l6 6 6-6"/></svg>
                         </button>
-                        <div class="nav-dropdown-menu absolute left-0 top-full pt-2 w-64 z-50">
-                            <div class="bg-svaBlack text-white border-t-2 border-svaYellow shadow-2xl py-2">
+                        <div class="nav-dropdown-menu absolute left-0 top-full pt-2.5 w-64 z-50">
+                            <div class="bg-svaDark text-white border border-svaBorderDark border-t-2 border-t-svaYellow shadow-2xl py-2">
                                 <button onclick="jumpToTeam('sva')" class="w-full text-left px-5 py-2.5 text-xs font-semibold tracking-wider uppercase hover:bg-svaYellow hover:text-svaBlack transition-colors cursor-pointer">SV Allerheiligen</button>
                                 <button onclick="jumpToTeam('gallier')" class="w-full text-left px-5 py-2.5 text-xs font-semibold tracking-wider uppercase hover:bg-svaYellow hover:text-svaBlack transition-colors cursor-pointer">Junge Gallier Allerheiligen</button>
                             </div>
                         </div>
                     </div>
 
-                    <a href="#sponsoren" class="nav-link-dynamic font-display text-sm font-bold tracking-[0.14em] text-svaBlack py-2">
+                    <a href="#sponsoren" class="nav-link-dynamic font-display text-sm font-bold tracking-[0.14em] text-neutral-100 hover:text-svaYellow py-2 transition-colors">
                         SPONSOREN
                     </a>
 
-                    <a href="#nachwuchs" class="nav-link-dynamic font-display text-sm font-bold tracking-[0.14em] text-svaBlack py-2">
+                    <a href="#nachwuchs" class="nav-link-dynamic font-display text-sm font-bold tracking-[0.14em] text-neutral-100 hover:text-svaYellow py-2 transition-colors">
                         UNSER NACHWUCHS
                     </a>
 
                     <!-- Dropdown: Kontakt -->
                     <div class="nav-dropdown relative">
-                        <button type="button" class="nav-link-dynamic font-display text-sm font-bold tracking-[0.14em] text-svaBlack py-2 inline-flex items-center gap-1 cursor-pointer">
+                        <button type="button" class="nav-link-dynamic font-display text-sm font-bold tracking-[0.14em] text-neutral-100 hover:text-svaYellow py-2 inline-flex items-center gap-1 cursor-pointer transition-colors">
                             KONTAKT
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.5" d="M6 9l6 6 6-6"/></svg>
+                            <svg class="w-3.5 h-3.5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.5" d="M6 9l6 6 6-6"/></svg>
                         </button>
-                        <div class="nav-dropdown-menu absolute right-0 top-full pt-2 w-56 z-50">
-                            <div class="bg-svaBlack text-white border-t-2 border-svaYellow shadow-2xl py-2">
+                        <div class="nav-dropdown-menu absolute right-0 top-full pt-2.5 w-56 z-50">
+                            <div class="bg-svaDark text-white border border-svaBorderDark border-t-2 border-t-svaYellow shadow-2xl py-2">
                                 <button onclick="openClubModal('kontakt')" class="w-full text-left px-5 py-2.5 text-xs font-semibold tracking-wider uppercase hover:bg-svaYellow hover:text-svaBlack transition-colors cursor-pointer">Schnell am Draht</button>
                                 <button onclick="openClubModal('impressum')" class="w-full text-left px-5 py-2.5 text-xs font-semibold tracking-wider uppercase hover:bg-svaYellow hover:text-svaBlack transition-colors cursor-pointer">Impressum</button>
                             </div>
@@ -539,7 +531,7 @@
                 </nav>
 
                 <!-- Mobile Menu Button -->
-                <button id="mobileMenuBtn" type="button" class="lg:hidden p-2.5 text-svaBlack border border-svaBlack/30 hover:bg-svaBlack hover:text-svaYellow transition-colors cursor-pointer" aria-label="Menü öffnen">
+                <button id="mobileMenuBtn" type="button" class="lg:hidden p-2.5 text-white border border-white/25 hover:bg-svaYellow hover:text-svaBlack hover:border-svaYellow transition-colors cursor-pointer" aria-label="Menü öffnen">
                     <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                     <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
