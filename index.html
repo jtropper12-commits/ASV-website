@@ -316,7 +316,7 @@
         .marquee-track {
             display: flex;
             width: max-content;
-            animation: marqueeScroll 32s linear infinite;
+            animation: marqueeScroll 50s linear infinite;
         }
         .marquee-container:hover .marquee-track {
             animation-play-state: paused;
@@ -369,178 +369,164 @@
 <body id="home" class="antialiased selection:bg-svaYellow selection:text-svaBlack">
 
     <!-- =========================================================
-         1. STICKY HEADER & NAVIGATION (GELB #FFD546 MIT TRIKOT-EFFEKT)
+         1. STICKY HEADER (GELB #FFD546 MIT TRIKOT-EFFEKT & NAVIGATION)
     ========================================================== -->
-    <header id="mainHeader" class="sticky top-0 z-50 header-jersey-bg text-svaBlack border-b-2 border-svaBlack">
+    <header id="mainHeader" class="sticky top-0 z-40 header-jersey-bg border-b-2 border-svaBlack">
         <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
             <div class="header-inner flex items-center justify-between gap-4">
 
-                <!-- Links: Vereinswappen + vollständiger Vereinsname mit gleichrangigen Namenssponsoren -->
-                <a href="#home" class="flex items-center gap-3 sm:gap-3.5 group flex-shrink-0 min-w-0">
+                <!-- Vereinswappen (leicht überlappend) & gleichrangiger Vereinsname -->
+                <a href="#home" class="flex items-center gap-3 sm:gap-3.5 group flex-shrink-0">
                     <img src="ASV_frei.png"
                          alt="SV OGET Pflanzenschutz Raiffeisen Allerheiligen Wappen"
                          onerror="handleLogoError(this)"
-                         class="header-logo-img h-12 md:h-[4.25rem] md:translate-y-2 w-auto object-contain transition-all duration-300 group-hover:scale-105 drop-shadow-[0_6px_12px_rgba(0,0,0,0.28)] relative z-10 flex-shrink-0">
-                    <div class="leading-[1.08] min-w-0">
-                        <span class="font-display text-[13px] sm:text-base xl:text-[1.12rem] font-bold tracking-wide block text-svaBlack">
+                         class="header-logo-img h-12 sm:h-14 md:h-[4.25rem] w-auto object-contain translate-y-1.5 sm:translate-y-2 drop-shadow-[0_4px_10px_rgba(0,0,0,0.28)] transition-all duration-300 group-hover:scale-105">
+                    <div class="leading-none">
+                        <span class="font-display text-sm sm:text-base xl:text-lg font-bold tracking-wider text-svaBlack block leading-[1.08]">
                             SV OGET PFLANZENSCHUTZ
                         </span>
-                        <span class="font-display text-[13px] sm:text-base xl:text-[1.12rem] font-bold tracking-wide block text-svaBlack">
+                        <span class="font-display text-sm sm:text-base xl:text-lg font-bold tracking-wider text-svaBlack block leading-[1.08]">
                             RAIFFEISEN ALLERHEILIGEN
+                        </span>
+                        <span class="text-[10px] font-bold tracking-[0.22em] text-svaBlack/75 uppercase block mt-0.5">
+                            SEIT 1967
                         </span>
                     </div>
                 </a>
 
-                <!-- Mitte/Rechts: Kräftigere Desktop Navigation mit aktivem Menüpunkt -->
-                <nav class="hidden lg:flex items-center space-x-5 xl:space-x-8 flex-shrink-0" aria-label="Hauptnavigation">
-                    <!-- 1. Home (Standardmäßig aktiv markiert) -->
-                    <a href="#home" class="nav-link-dynamic is-active text-[13px] xl:text-sm font-bold tracking-[0.13em] uppercase text-svaBlack py-2.5">
-                        Home
+                <!-- Desktop-Navigation -->
+                <nav class="hidden lg:flex items-center gap-6 xl:gap-8" aria-label="Hauptnavigation">
+                    <a href="#home" class="nav-link-dynamic is-active font-display text-sm font-bold tracking-[0.14em] text-svaBlack py-2">
+                        HOME
                     </a>
 
-                    <!-- 2. Unser Verein (Dropdown) -->
-                    <div class="relative nav-dropdown">
-                        <button type="button" class="nav-link-dynamic flex items-center gap-1.5 text-[13px] xl:text-sm font-bold tracking-[0.13em] uppercase text-svaBlack py-2.5 cursor-pointer">
-                            Unser Verein
+                    <!-- Dropdown: Unser Verein -->
+                    <div class="nav-dropdown relative">
+                        <button type="button" class="nav-link-dynamic font-display text-sm font-bold tracking-[0.14em] text-svaBlack py-2 inline-flex items-center gap-1 cursor-pointer">
+                            UNSER VEREIN
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.5" d="M6 9l6 6 6-6"/></svg>
                         </button>
-                        <div class="nav-dropdown-menu absolute left-0 top-full pt-2 w-56">
-                            <div class="bg-svaBlack text-white border border-svaBorderDark shadow-2xl py-2">
-                                <button onclick="openClubModal('leitbild')" class="w-full text-left px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-neutral-200 hover:bg-svaDark hover:text-svaYellow transition-colors cursor-pointer">Unser Leitbild</button>
-                                <button onclick="openClubModal('stadion')" class="w-full text-left px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-neutral-200 hover:bg-svaDark hover:text-svaYellow transition-colors cursor-pointer">Unser Stadion</button>
-                                <button onclick="openClubModal('funktionaere')" class="w-full text-left px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-neutral-200 hover:bg-svaDark hover:text-svaYellow transition-colors cursor-pointer">Unsere Funktionäre</button>
-                                <button onclick="openClubModal('historie')" class="w-full text-left px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-neutral-200 hover:bg-svaDark hover:text-svaYellow transition-colors cursor-pointer">Unsere Historie</button>
+                        <div class="nav-dropdown-menu absolute left-0 top-full pt-2 w-56 z-50">
+                            <div class="bg-svaBlack text-white border-t-2 border-svaYellow shadow-2xl py-2">
+                                <button onclick="openClubModal('leitbild')" class="w-full text-left px-5 py-2.5 text-xs font-semibold tracking-wider uppercase hover:bg-svaYellow hover:text-svaBlack transition-colors cursor-pointer">Unser Leitbild</button>
+                                <button onclick="openClubModal('stadion')" class="w-full text-left px-5 py-2.5 text-xs font-semibold tracking-wider uppercase hover:bg-svaYellow hover:text-svaBlack transition-colors cursor-pointer">Unser Stadion</button>
+                                <button onclick="openClubModal('funktionaere')" class="w-full text-left px-5 py-2.5 text-xs font-semibold tracking-wider uppercase hover:bg-svaYellow hover:text-svaBlack transition-colors cursor-pointer">Unsere Funktionäre</button>
+                                <button onclick="openClubModal('historie')" class="w-full text-left px-5 py-2.5 text-xs font-semibold tracking-wider uppercase hover:bg-svaYellow hover:text-svaBlack transition-colors cursor-pointer">Unsere Historie</button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 3. Unsere Teams (Dropdown) -->
-                    <div class="relative nav-dropdown">
-                        <button type="button" class="nav-link-dynamic flex items-center gap-1.5 text-[13px] xl:text-sm font-bold tracking-[0.13em] uppercase text-svaBlack py-2.5 cursor-pointer">
-                            Unsere Teams
+                    <!-- Dropdown: Unsere Teams -->
+                    <div class="nav-dropdown relative">
+                        <button type="button" class="nav-link-dynamic font-display text-sm font-bold tracking-[0.14em] text-svaBlack py-2 inline-flex items-center gap-1 cursor-pointer">
+                            UNSERE TEAMS
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.5" d="M6 9l6 6 6-6"/></svg>
                         </button>
-                        <div class="nav-dropdown-menu absolute left-0 top-full pt-2 w-64">
-                            <div class="bg-svaBlack text-white border border-svaBorderDark shadow-2xl py-2">
-                                <button onclick="jumpToTeam('sva')" class="w-full text-left px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-neutral-200 hover:bg-svaDark hover:text-svaYellow transition-colors cursor-pointer">SV Allerheiligen</button>
-                                <button onclick="jumpToTeam('gallier')" class="w-full text-left px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-neutral-200 hover:bg-svaDark hover:text-svaYellow transition-colors cursor-pointer">Junge Gallier Allerheiligen</button>
+                        <div class="nav-dropdown-menu absolute left-0 top-full pt-2 w-64 z-50">
+                            <div class="bg-svaBlack text-white border-t-2 border-svaYellow shadow-2xl py-2">
+                                <button onclick="jumpToTeam('sva')" class="w-full text-left px-5 py-2.5 text-xs font-semibold tracking-wider uppercase hover:bg-svaYellow hover:text-svaBlack transition-colors cursor-pointer">SV Allerheiligen</button>
+                                <button onclick="jumpToTeam('gallier')" class="w-full text-left px-5 py-2.5 text-xs font-semibold tracking-wider uppercase hover:bg-svaYellow hover:text-svaBlack transition-colors cursor-pointer">Junge Gallier Allerheiligen</button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 4. Sponsoren -->
-                    <a href="#sponsoren" class="nav-link-dynamic text-[13px] xl:text-sm font-bold tracking-[0.13em] uppercase text-svaBlack py-2.5">
-                        Sponsoren
+                    <a href="#sponsoren" class="nav-link-dynamic font-display text-sm font-bold tracking-[0.14em] text-svaBlack py-2">
+                        SPONSOREN
                     </a>
 
-                    <!-- 5. Unser Nachwuchs -->
-                    <a href="#nachwuchs" class="nav-link-dynamic text-[13px] xl:text-sm font-bold tracking-[0.13em] uppercase text-svaBlack py-2.5">
-                        Unser Nachwuchs
+                    <a href="#nachwuchs" class="nav-link-dynamic font-display text-sm font-bold tracking-[0.14em] text-svaBlack py-2">
+                        UNSER NACHWUCHS
                     </a>
 
-                    <!-- 6. Kontakt (Dropdown) -->
-                    <div class="relative nav-dropdown">
-                        <button type="button" class="nav-link-dynamic flex items-center gap-1.5 text-[13px] xl:text-sm font-bold tracking-[0.13em] uppercase text-svaBlack py-2.5 cursor-pointer">
-                            Kontakt
+                    <!-- Dropdown: Kontakt -->
+                    <div class="nav-dropdown relative">
+                        <button type="button" class="nav-link-dynamic font-display text-sm font-bold tracking-[0.14em] text-svaBlack py-2 inline-flex items-center gap-1 cursor-pointer">
+                            KONTAKT
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.5" d="M6 9l6 6 6-6"/></svg>
                         </button>
-                        <div class="nav-dropdown-menu absolute right-0 top-full pt-2 w-52">
-                            <div class="bg-svaBlack text-white border border-svaBorderDark shadow-2xl py-2">
-                                <button onclick="openClubModal('kontakt')" class="w-full text-left px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-neutral-200 hover:bg-svaDark hover:text-svaYellow transition-colors cursor-pointer">Schnell am Draht</button>
-                                <button onclick="openClubModal('impressum')" class="w-full text-left px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-neutral-200 hover:bg-svaDark hover:text-svaYellow transition-colors cursor-pointer">Impressum</button>
+                        <div class="nav-dropdown-menu absolute right-0 top-full pt-2 w-56 z-50">
+                            <div class="bg-svaBlack text-white border-t-2 border-svaYellow shadow-2xl py-2">
+                                <button onclick="openClubModal('kontakt')" class="w-full text-left px-5 py-2.5 text-xs font-semibold tracking-wider uppercase hover:bg-svaYellow hover:text-svaBlack transition-colors cursor-pointer">Schnell am Draht</button>
+                                <button onclick="openClubModal('impressum')" class="w-full text-left px-5 py-2.5 text-xs font-semibold tracking-wider uppercase hover:bg-svaYellow hover:text-svaBlack transition-colors cursor-pointer">Impressum</button>
                             </div>
                         </div>
                     </div>
                 </nav>
 
-                <!-- Mobiles Hamburger-Menü -->
-                <button id="mobileMenuBtn" class="lg:hidden p-2 text-svaBlack hover:bg-svaBlack hover:text-svaYellow transition-colors cursor-pointer" aria-label="Menü öffnen">
-                    <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="square" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/>
-                    </svg>
-                    <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="square" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" type="button" class="lg:hidden p-2.5 text-svaBlack border border-svaBlack/30 hover:bg-svaBlack hover:text-svaYellow transition-colors cursor-pointer" aria-label="Menü öffnen">
+                    <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
         </div>
 
-        <!-- Mobiles Aufklapp-Menü (Tiefschwarz mit gelben Akzenten) -->
-        <div id="mobileMenu" class="hidden lg:hidden bg-svaBlack text-white border-t border-svaBorderDark max-h-[82vh] overflow-y-auto">
-            <nav class="flex flex-col px-4 py-4 divide-y divide-svaBorderDark">
-                <!-- 1. Home -->
-                <a href="#home" onclick="closeMobileMenu()" class="py-3.5 font-display text-sm tracking-widest text-white hover:text-svaYellow">HOME</a>
+        <!-- Mobiles Aufklapp-Menü -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-svaBlack text-white border-t border-svaBorderDark">
+            <div class="px-4 py-4 space-y-1">
+                <a href="#home" onclick="closeMobileMenu()" class="block px-3 py-3 font-display text-base tracking-widest text-svaYellow border-b border-svaBorderDark">HOME</a>
 
-                <!-- 2. Unser Verein (Accordion) -->
-                <div class="py-2">
-                    <button onclick="toggleMobileSub('subVerein')" class="w-full py-2 flex items-center justify-between font-display text-sm tracking-widest text-white hover:text-svaYellow cursor-pointer">
+                <div class="border-b border-svaBorderDark">
+                    <button onclick="toggleMobileSub('mobSubVerein')" class="w-full flex items-center justify-between px-3 py-3 font-display text-base tracking-widest cursor-pointer">
                         <span>UNSER VEREIN</span>
-                        <span class="text-svaYellow text-lg leading-none">+</span>
+                        <svg class="w-4 h-4 text-svaYellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M6 9l6 6 6-6"/></svg>
                     </button>
-                    <div id="subVerein" class="hidden pl-4 pb-2 space-y-1">
-                        <button onclick="closeMobileMenu(); openClubModal('leitbild')" class="block w-full text-left py-2 text-xs uppercase tracking-wider text-neutral-300 hover:text-svaYellow">Unser Leitbild</button>
-                        <button onclick="closeMobileMenu(); openClubModal('stadion')" class="block w-full text-left py-2 text-xs uppercase tracking-wider text-neutral-300 hover:text-svaYellow">Unser Stadion</button>
-                        <button onclick="closeMobileMenu(); openClubModal('funktionaere')" class="block w-full text-left py-2 text-xs uppercase tracking-wider text-neutral-300 hover:text-svaYellow">Unsere Funktionäre</button>
-                        <button onclick="closeMobileMenu(); openClubModal('historie')" class="block w-full text-left py-2 text-xs uppercase tracking-wider text-neutral-300 hover:text-svaYellow">Unsere Historie</button>
+                    <div id="mobSubVerein" class="hidden pl-5 pb-3 space-y-2 text-sm text-neutral-300">
+                        <button onclick="closeMobileMenu(); openClubModal('leitbild')" class="block py-1.5 hover:text-svaYellow">Unser Leitbild</button>
+                        <button onclick="closeMobileMenu(); openClubModal('stadion')" class="block py-1.5 hover:text-svaYellow">Unser Stadion</button>
+                        <button onclick="closeMobileMenu(); openClubModal('funktionaere')" class="block py-1.5 hover:text-svaYellow">Unsere Funktionäre</button>
+                        <button onclick="closeMobileMenu(); openClubModal('historie')" class="block py-1.5 hover:text-svaYellow">Unsere Historie</button>
                     </div>
                 </div>
 
-                <!-- 3. Unsere Teams (Accordion) -->
-                <div class="py-2">
-                    <button onclick="toggleMobileSub('subTeams')" class="w-full py-2 flex items-center justify-between font-display text-sm tracking-widest text-white hover:text-svaYellow cursor-pointer">
+                <div class="border-b border-svaBorderDark">
+                    <button onclick="toggleMobileSub('mobSubTeams')" class="w-full flex items-center justify-between px-3 py-3 font-display text-base tracking-widest cursor-pointer">
                         <span>UNSERE TEAMS</span>
-                        <span class="text-svaYellow text-lg leading-none">+</span>
+                        <svg class="w-4 h-4 text-svaYellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M6 9l6 6 6-6"/></svg>
                     </button>
-                    <div id="subTeams" class="hidden pl-4 pb-2 space-y-1">
-                        <button onclick="closeMobileMenu(); jumpToTeam('sva')" class="block w-full text-left py-2 text-xs uppercase tracking-wider text-neutral-300 hover:text-svaYellow">SV Allerheiligen</button>
-                        <button onclick="closeMobileMenu(); jumpToTeam('gallier')" class="block w-full text-left py-2 text-xs uppercase tracking-wider text-neutral-300 hover:text-svaYellow">Junge Gallier Allerheiligen</button>
+                    <div id="mobSubTeams" class="hidden pl-5 pb-3 space-y-2 text-sm text-neutral-300">
+                        <button onclick="closeMobileMenu(); jumpToTeam('sva')" class="block py-1.5 hover:text-svaYellow">SV Allerheiligen</button>
+                        <button onclick="closeMobileMenu(); jumpToTeam('gallier')" class="block py-1.5 hover:text-svaYellow">Junge Gallier Allerheiligen</button>
                     </div>
                 </div>
 
-                <!-- 4. Sponsoren -->
-                <a href="#sponsoren" onclick="closeMobileMenu()" class="py-3.5 font-display text-sm tracking-widest text-white hover:text-svaYellow">SPONSOREN</a>
+                <a href="#sponsoren" onclick="closeMobileMenu()" class="block px-3 py-3 font-display text-base tracking-widest border-b border-svaBorderDark hover:text-svaYellow">SPONSOREN</a>
+                <a href="#nachwuchs" onclick="closeMobileMenu()" class="block px-3 py-3 font-display text-base tracking-widest border-b border-svaBorderDark hover:text-svaYellow">UNSER NACHWUCHS</a>
 
-                <!-- 5. Unser Nachwuchs -->
-                <a href="#nachwuchs" onclick="closeMobileMenu()" class="py-3.5 font-display text-sm tracking-widest text-white hover:text-svaYellow">UNSER NACHWUCHS</a>
-
-                <!-- 6. Kontakt (Accordion) -->
-                <div class="py-2">
-                    <button onclick="toggleMobileSub('subKontakt')" class="w-full py-2 flex items-center justify-between font-display text-sm tracking-widest text-white hover:text-svaYellow cursor-pointer">
+                <div>
+                    <button onclick="toggleMobileSub('mobSubKontakt')" class="w-full flex items-center justify-between px-3 py-3 font-display text-base tracking-widest cursor-pointer">
                         <span>KONTAKT</span>
-                        <span class="text-svaYellow text-lg leading-none">+</span>
+                        <svg class="w-4 h-4 text-svaYellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M6 9l6 6 6-6"/></svg>
                     </button>
-                    <div id="subKontakt" class="hidden pl-4 pb-2 space-y-1">
-                        <button onclick="closeMobileMenu(); openClubModal('kontakt')" class="block w-full text-left py-2 text-xs uppercase tracking-wider text-neutral-300 hover:text-svaYellow">Schnell am Draht</button>
-                        <button onclick="closeMobileMenu(); openClubModal('impressum')" class="block w-full text-left py-2 text-xs uppercase tracking-wider text-neutral-300 hover:text-svaYellow">Impressum</button>
+                    <div id="mobSubKontakt" class="hidden pl-5 pb-2 space-y-2 text-sm text-neutral-300">
+                        <button onclick="closeMobileMenu(); openClubModal('kontakt')" class="block py-1.5 hover:text-svaYellow">Schnell am Draht</button>
+                        <button onclick="closeMobileMenu(); openClubModal('impressum')" class="block py-1.5 hover:text-svaYellow">Impressum</button>
                     </div>
                 </div>
-            </nav>
+            </div>
         </div>
     </header>
 
     <!-- =========================================================
-         2. HERO-SLIDESHOW MIT 5 SLIDES (TOUCH & AUTOPLAY)
+         2. HERO-SLIDESHOW (5 SLIDES, SPLIT-EDITORIAL 1920x1358)
     ========================================================== -->
-    <section id="heroSlider" class="relative w-full bg-svaBlack overflow-hidden select-none">
-        <!-- Slides Container (Grid-Stacking: passt sich exakt an das 1920x1358 Bildformat an) -->
-        <div id="slidesContainer" class="grid relative w-full"></div>
+    <section id="heroSlider" class="bg-svaBlack relative border-b border-svaBorderDark">
+        <div id="slidesContainer" class="grid"></div>
 
-        <!-- Slider-Steuerung (5 Fortschrittsbalken + Buttons sauber unter dem Bild) -->
-        <div class="relative z-20 border-t border-white/10 bg-svaDark/95">
-            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-3.5 sm:py-4 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-                <!-- 5 Indikatoren (01 - 05) -->
-                <div id="slideIndicators" class="grid grid-cols-5 gap-2.5 sm:gap-4 w-full lg:w-3/4"></div>
+        <!-- Slider-Steuerungsleiste -->
+        <div class="bg-svaDark border-t border-svaBorderDark">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div id="slideIndicators" class="grid grid-cols-5 gap-3 sm:gap-5 flex-1"></div>
 
-                <!-- Pause / Zurück / Vor -->
-                <div class="flex items-center gap-2 self-end lg:self-auto">
-                    <button id="heroPauseBtn" onclick="toggleHeroPause()" class="w-10 h-10 border border-white/25 text-white hover:border-svaYellow hover:text-svaYellow flex items-center justify-center transition-colors cursor-pointer" title="Slideshow pausieren/fortsetzen" aria-label="Slideshow pausieren">
-                        <svg id="pauseIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-                        <svg id="playIcon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <div class="flex items-center gap-2 self-end sm:self-auto flex-shrink-0">
+                    <button onclick="toggleHeroPause()" class="w-9 h-9 border border-svaBorderDark text-white hover:border-svaYellow hover:text-svaYellow flex items-center justify-center transition-colors cursor-pointer" aria-label="Autoplay pausieren/fortsetzen">
+                        <svg id="pauseIcon" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+                        <svg id="playIcon" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                     </button>
-                    <button onclick="prevSlide()" class="w-10 h-10 border border-white/25 text-white hover:bg-svaYellow hover:text-svaBlack hover:border-svaYellow flex items-center justify-center transition-colors cursor-pointer" aria-label="Vorheriger Slide">
+                    <button onclick="prevSlide()" class="w-9 h-9 border border-svaBorderDark text-white hover:border-svaYellow hover:text-svaYellow flex items-center justify-center transition-colors cursor-pointer" aria-label="Vorheriger Slide">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                     </button>
-                    <button onclick="nextSlide()" class="w-10 h-10 border border-white/25 text-white hover:bg-svaYellow hover:text-svaBlack hover:border-svaYellow flex items-center justify-center transition-colors cursor-pointer" aria-label="Nächster Slide">
+                    <button onclick="nextSlide()" class="w-9 h-9 border border-svaBorderDark text-white hover:border-svaYellow hover:text-svaYellow flex items-center justify-center transition-colors cursor-pointer" aria-label="Nächster Slide">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                     </button>
                 </div>
@@ -549,211 +535,186 @@
     </section>
 
     <!-- =========================================================
-         2b. SPONSOREN-KARUSSELL (DIREKT NACH DER SLIDESHOW)
+         3. SPONSOREN-KARUSSELL (DIREKT NACH DER SLIDESHOW)
     ========================================================== -->
-    <section aria-label="Offizielle Partner und Sponsoren" class="bg-white border-b border-svaBorder overflow-hidden">
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-3 pb-1 flex items-center justify-between text-[11px]">
-            <span class="font-bold uppercase tracking-[0.2em] text-neutral-500">Unsere Partner &amp; Sponsoren</span>
-            <a href="#sponsoren" class="font-display font-bold tracking-widest text-svaBlack hover:text-neutral-600 transition-colors">
+    <section class="bg-white border-b border-svaBorder">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-2.5 flex items-center justify-between gap-4 border-b border-svaBorder/60">
+            <span class="font-display text-[11px] font-bold tracking-[0.2em] text-neutral-500 uppercase">OFFIZIELLE PARTNER &amp; SPONSOREN</span>
+            <a href="#sponsoren" class="font-display text-xs font-bold tracking-widest text-svaBlack hover:text-neutral-600 transition-colors">
                 ALLE SPONSOREN &rarr;
             </a>
         </div>
-        <div class="marquee-container relative w-full overflow-hidden py-3 bg-white">
-            <div id="sponsorTrack" class="marquee-track items-center"></div>
+        <div class="marquee-container overflow-hidden py-3">
+            <div id="sponsorTrack" class="marquee-track"></div>
         </div>
     </section>
 
     <!-- =========================================================
-         3. NÄCHSTES HEIMSPIEL FÜR BEIDE KAMPFMANNSCHAFTEN
-            (DIREKT UNTEREINANDER IN TIEFSCHWARZ #0D0D0D)
+         4. NÄCHSTES HEIMSPIEL (BEIDE KAMPFMANNSCHAFTEN UNTEREINANDER)
     ========================================================== -->
-    <section class="bg-svaBlack text-white border-t border-b border-svaBorderDark">
+    <section id="matchday" class="bg-svaBlack text-white border-b border-svaBorderDark">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 divide-y divide-svaBorderDark">
 
-            <!-- ZEILE 1: SV ALLERHEILIGEN (KAMPFMANNSCHAFT I) -->
-            <div class="py-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
-                <div class="flex items-start sm:items-center gap-4 sm:gap-6">
-                    <span class="w-1.5 h-14 bg-svaYellow flex-shrink-0 hidden sm:block"></span>
-                    <img src="ASV_frei.png" alt="SV Allerheiligen" onerror="handleLogoError(this)" class="h-12 w-auto object-contain flex-shrink-0">
+            <!-- Zeile 1: SV Allerheiligen (Kampfmannschaft I) -->
+            <div class="py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                <div class="flex items-center gap-4">
+                    <img src="ASV_frei.png" alt="SV Allerheiligen Wappen" onerror="handleLogoError(this)" class="h-12 w-auto object-contain flex-shrink-0">
                     <div>
-                        <span class="text-[11px] font-bold tracking-[0.2em] text-svaYellow uppercase block">
-                            Nächstes Heimspiel • Kampfmannschaft I
-                        </span>
-                        <div class="font-display text-2xl sm:text-3xl font-bold tracking-wide flex flex-wrap items-center gap-2.5 mt-0.5">
-                            <span class="text-white">SV ALLERHEILIGEN</span>
-                            <span class="text-svaYellow text-base">VS</span>
-                            <span class="text-neutral-300">SC KALSDORF</span>
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="bg-svaYellow text-svaBlack font-display text-[11px] font-bold tracking-widest px-2 py-0.5">NÄCHSTES HEIMSPIEL • KM I</span>
+                            <span class="text-xs font-semibold text-neutral-400 uppercase tracking-wider">Regionalliga Süd</span>
                         </div>
-                        <div class="text-xs text-neutral-300 mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
-                            <span id="match1DateText" class="inline-flex items-center gap-1.5 bg-svaDark border border-svaBorderDark px-2.5 py-0.5 font-semibold text-svaYellow">
-                                Fr., 01.01.2027 • 19:00 Uhr
-                            </span>
-                            <span class="text-neutral-400">Sportstadion Allerheiligen</span>
-                        </div>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-wide leading-tight">
+                            SV ALLERHEILIGEN <span class="text-svaYellow">VS.</span> ATSV WOLFSBERG
+                        </h2>
+                        <p class="text-xs sm:text-sm text-svaYellow font-semibold mt-1">
+                            <span id="match1DateDisplay">Fr., 05.03.2027 • 19:00 Uhr</span>
+                            <span class="text-neutral-400 font-normal"> • Sportstadion Allerheiligen</span>
+                        </p>
                     </div>
                 </div>
 
-                <!-- Live-Countdown KM I + Gelber Button -->
-                <div class="flex flex-wrap items-center justify-between lg:justify-end gap-5 w-full lg:w-auto pt-3 lg:pt-0 border-t lg:border-t-0 border-svaBorderDark/70">
-                    <div class="flex items-center gap-3" aria-label="Countdown Kampfmannschaft I">
-                        <div class="text-center min-w-[34px]">
-                            <span id="cd1Days" class="font-display text-2xl font-bold text-white block leading-none">00</span>
-                            <span class="text-[10px] tracking-widest text-neutral-400 uppercase">Tage</span>
+                <div class="flex flex-wrap items-center justify-between lg:justify-end gap-4 sm:gap-6">
+                    <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center">
+                        <div class="bg-svaDark border border-svaBorderDark px-3 py-2 min-w-[3.75rem]">
+                            <span id="cd1Days" class="font-display text-xl sm:text-2xl font-bold text-white block leading-none">00</span>
+                            <span class="text-[10px] text-neutral-400 uppercase tracking-widest">Tage</span>
                         </div>
-                        <span class="font-display text-lg text-svaYellow">:</span>
-                        <div class="text-center min-w-[34px]">
-                            <span id="cd1Hours" class="font-display text-2xl font-bold text-white block leading-none">00</span>
-                            <span class="text-[10px] tracking-widest text-neutral-400 uppercase">Std</span>
+                        <div class="bg-svaDark border border-svaBorderDark px-3 py-2 min-w-[3.75rem]">
+                            <span id="cd1Hours" class="font-display text-xl sm:text-2xl font-bold text-white block leading-none">00</span>
+                            <span class="text-[10px] text-neutral-400 uppercase tracking-widest">Std</span>
                         </div>
-                        <span class="font-display text-lg text-svaYellow">:</span>
-                        <div class="text-center min-w-[34px]">
-                            <span id="cd1Mins" class="font-display text-2xl font-bold text-svaYellow block leading-none">00</span>
-                            <span class="text-[10px] tracking-widest text-neutral-400 uppercase">Min</span>
+                        <div class="bg-svaDark border border-svaBorderDark px-3 py-2 min-w-[3.75rem]">
+                            <span id="cd1Mins" class="font-display text-xl sm:text-2xl font-bold text-white block leading-none">00</span>
+                            <span class="text-[10px] text-neutral-400 uppercase tracking-widest">Min</span>
                         </div>
-                        <span class="font-display text-lg text-svaYellow">:</span>
-                        <div class="text-center min-w-[34px]">
-                            <span id="cd1Secs" class="font-display text-2xl font-bold text-neutral-300 block leading-none">00</span>
-                            <span class="text-[10px] tracking-widest text-neutral-400 uppercase">Sek</span>
+                        <div class="bg-svaDark border border-svaBorderDark px-3 py-2 min-w-[3.75rem]">
+                            <span id="cd1Secs" class="font-display text-xl sm:text-2xl font-bold text-svaYellow block leading-none">00</span>
+                            <span class="text-[10px] text-neutral-400 uppercase tracking-widest">Sek</span>
                         </div>
                     </div>
-                    <button onclick="openMatchdayModal('sva')" class="bg-svaYellow text-svaBlack font-display font-bold text-sm tracking-widest px-6 py-3 rounded-xs hover:bg-white transition-colors cursor-pointer">
+                    <button onclick="openMatchdayModal('sva')" class="bg-svaYellow text-svaBlack font-display font-bold text-xs sm:text-sm tracking-widest px-5 py-3 hover:bg-white transition-colors cursor-pointer whitespace-nowrap">
                         SPIELINFOS &rarr;
                     </button>
                 </div>
             </div>
 
-            <!-- ZEILE 2: JUNGE GALLIER ALLERHEILIGEN (KAMPFMANNSCHAFT II) -->
-            <div class="py-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
-                <div class="flex items-start sm:items-center gap-4 sm:gap-6">
-                    <span class="w-1.5 h-14 bg-white/35 flex-shrink-0 hidden sm:block"></span>
-                    <img src="ASV_frei.png" alt="Junge Gallier Allerheiligen" onerror="handleLogoError(this)" class="h-12 w-auto object-contain flex-shrink-0">
+            <!-- Zeile 2: Junge Gallier Allerheiligen (Kampfmannschaft II) -->
+            <div class="py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                <div class="flex items-center gap-4">
+                    <img src="ASV_frei.png" alt="Junge Gallier Allerheiligen Wappen" onerror="handleLogoError(this)" class="h-12 w-auto object-contain flex-shrink-0">
                     <div>
-                        <span class="text-[11px] font-bold tracking-[0.2em] text-neutral-300 uppercase block">
-                            Nächstes Heimspiel • Kampfmannschaft II
-                        </span>
-                        <div class="font-display text-2xl sm:text-3xl font-bold tracking-wide flex flex-wrap items-center gap-2.5 mt-0.5">
-                            <span class="text-white">JUNGE GALLIER ALLERHEILIGEN</span>
-                            <span class="text-svaYellow text-base">VS</span>
-                            <span class="text-neutral-300">USV GABERSDORF</span>
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="bg-white text-svaBlack font-display text-[11px] font-bold tracking-widest px-2 py-0.5">NÄCHSTES HEIMSPIEL • KM II</span>
+                            <span class="text-xs font-semibold text-neutral-400 uppercase tracking-wider">Gebietsliga West</span>
                         </div>
-                        <div class="text-xs text-neutral-300 mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
-                            <span id="match2DateText" class="inline-flex items-center gap-1.5 bg-svaDark border border-svaBorderDark px-2.5 py-0.5 font-semibold text-white">
-                                Sa., 02.01.2027 • 16:00 Uhr
-                            </span>
-                            <span class="text-neutral-400">Sportstadion Allerheiligen</span>
-                        </div>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-wide leading-tight">
+                            JUNGE GALLIER ALLERHEILIGEN <span class="text-svaYellow">VS.</span> SV STRASS
+                        </h2>
+                        <p class="text-xs sm:text-sm text-svaYellow font-semibold mt-1">
+                            <span id="match2DateDisplay">Sa., 13.03.2027 • 16:00 Uhr</span>
+                            <span class="text-neutral-400 font-normal"> • Sportstadion Allerheiligen</span>
+                        </p>
                     </div>
                 </div>
 
-                <!-- Live-Countdown KM II + Gelb umrandeter Button -->
-                <div class="flex flex-wrap items-center justify-between lg:justify-end gap-5 w-full lg:w-auto pt-3 lg:pt-0 border-t lg:border-t-0 border-svaBorderDark/70">
-                    <div class="flex items-center gap-3" aria-label="Countdown Junge Gallier">
-                        <div class="text-center min-w-[34px]">
-                            <span id="cd2Days" class="font-display text-2xl font-bold text-white block leading-none">00</span>
-                            <span class="text-[10px] tracking-widest text-neutral-400 uppercase">Tage</span>
+                <div class="flex flex-wrap items-center justify-between lg:justify-end gap-4 sm:gap-6">
+                    <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center">
+                        <div class="bg-svaDark border border-svaBorderDark px-3 py-2 min-w-[3.75rem]">
+                            <span id="cd2Days" class="font-display text-xl sm:text-2xl font-bold text-white block leading-none">00</span>
+                            <span class="text-[10px] text-neutral-400 uppercase tracking-widest">Tage</span>
                         </div>
-                        <span class="font-display text-lg text-svaYellow">:</span>
-                        <div class="text-center min-w-[34px]">
-                            <span id="cd2Hours" class="font-display text-2xl font-bold text-white block leading-none">00</span>
-                            <span class="text-[10px] tracking-widest text-neutral-400 uppercase">Std</span>
+                        <div class="bg-svaDark border border-svaBorderDark px-3 py-2 min-w-[3.75rem]">
+                            <span id="cd2Hours" class="font-display text-xl sm:text-2xl font-bold text-white block leading-none">00</span>
+                            <span class="text-[10px] text-neutral-400 uppercase tracking-widest">Std</span>
                         </div>
-                        <span class="font-display text-lg text-svaYellow">:</span>
-                        <div class="text-center min-w-[34px]">
-                            <span id="cd2Mins" class="font-display text-2xl font-bold text-svaYellow block leading-none">00</span>
-                            <span class="text-[10px] tracking-widest text-neutral-400 uppercase">Min</span>
+                        <div class="bg-svaDark border border-svaBorderDark px-3 py-2 min-w-[3.75rem]">
+                            <span id="cd2Mins" class="font-display text-xl sm:text-2xl font-bold text-white block leading-none">00</span>
+                            <span class="text-[10px] text-neutral-400 uppercase tracking-widest">Min</span>
                         </div>
-                        <span class="font-display text-lg text-svaYellow">:</span>
-                        <div class="text-center min-w-[34px]">
-                            <span id="cd2Secs" class="font-display text-2xl font-bold text-neutral-300 block leading-none">00</span>
-                            <span class="text-[10px] tracking-widest text-neutral-400 uppercase">Sek</span>
+                        <div class="bg-svaDark border border-svaBorderDark px-3 py-2 min-w-[3.75rem]">
+                            <span id="cd2Secs" class="font-display text-xl sm:text-2xl font-bold text-svaYellow block leading-none">00</span>
+                            <span class="text-[10px] text-neutral-400 uppercase tracking-widest">Sek</span>
                         </div>
                     </div>
-                    <button onclick="openMatchdayModal('gallier')" class="bg-svaBlack text-svaYellow border border-svaYellow font-display font-bold text-sm tracking-widest px-6 py-3 rounded-xs hover:bg-svaYellow hover:text-svaBlack transition-colors cursor-pointer">
+                    <button onclick="openMatchdayModal('gallier')" class="bg-white text-svaBlack font-display font-bold text-xs sm:text-sm tracking-widest px-5 py-3 hover:bg-svaYellow transition-colors cursor-pointer whitespace-nowrap">
                         SPIELINFOS &rarr;
                     </button>
                 </div>
             </div>
-
         </div>
     </section>
 
     <!-- =========================================================
-         4. 01 / STORIES & NEWS (INKL. ORIGINALBERICHT & WEIHNACHTSFEIER)
+         5. STORIES & NEWS (FORMAT 1920x1358)
     ========================================================== -->
-    <section id="news" class="py-16 md:py-24 bg-white border-b border-svaBorder scroll-mt-16">
+    <section id="news" class="py-16 md:py-24 bg-svaGray border-b border-svaBorder scroll-mt-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-5 border-b border-svaBlack mb-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-svaBlack mb-8">
                 <div>
                     <span class="text-xs font-bold tracking-[0.2em] text-neutral-500 uppercase block mb-1">Aktuelles aus Allerheiligen</span>
                     <h2 class="font-display text-3xl md:text-4xl font-bold text-svaBlack leading-none">
-                        <span class="text-svaYellow bg-svaBlack px-2 py-0.5 mr-2 text-2xl md:text-3xl align-middle">01</span>
                         STORIES &amp; NEWS
                     </h2>
                 </div>
-                <!-- Kategorie-Filter -->
-                <div id="newsFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+                <div id="newsFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
             </div>
 
-            <!-- News Grid -->
-            <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+            <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </div>
     </section>
 
     <!-- =========================================================
-         5. 02 / MATCHCENTER (UMSCHALTBAR: SV ALLERHEILIGEN & JUNGE GALLIER)
+         5b. MATCHCENTER (SPIELPLAN & TABELLE SAISON 2026/27)
     ========================================================== -->
-    <section id="matchcenter" class="py-16 md:py-24 bg-svaBlack text-white border-b border-svaBorderDark scroll-mt-16">
+    <section id="matchcenter" class="py-16 md:py-24 bg-white border-b border-svaBorder scroll-mt-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-5 border-b border-svaBorderDark mb-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-5 border-b border-svaBlack mb-8">
                 <div>
-                    <span class="text-xs font-bold tracking-[0.2em] text-svaYellow uppercase block mb-1">Ergebnisse, Spielplan &amp; Tabelle</span>
-                    <h2 class="font-display text-3xl md:text-4xl font-bold text-white leading-none">
-                        <span class="text-svaBlack bg-svaYellow px-2 py-0.5 mr-2 text-2xl md:text-3xl align-middle">02</span>
+                    <span id="mcLeagueBadge" class="text-xs font-bold tracking-[0.2em] text-neutral-500 uppercase block mb-1">Regionalliga Süd • Saison 2026/27</span>
+                    <h2 class="font-display text-3xl md:text-4xl font-bold text-svaBlack leading-none">
                         MATCHCENTER
                     </h2>
                 </div>
+
                 <!-- Team-Umschalter -->
-                <div class="inline-flex border border-svaBorderDark bg-svaDark p-1 self-start md:self-auto">
-                    <button id="mcBtnSva" onclick="setMatchcenterTeam('sva')" class="px-4 py-2 font-display text-xs sm:text-sm font-bold tracking-widest transition-colors cursor-pointer">
-                        SV ALLERHEILIGEN
-                    </button>
-                    <button id="mcBtnGallier" onclick="setMatchcenterTeam('gallier')" class="px-4 py-2 font-display text-xs sm:text-sm font-bold tracking-widest transition-colors cursor-pointer">
-                        JUNGE GALLIER
-                    </button>
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="inline-flex border border-svaBlack bg-svaGray p-1">
+                        <button id="mcBtnSva" onclick="setMatchcenterTeam('sva')" class="px-4 py-2 font-display text-xs sm:text-sm font-bold tracking-widest transition-colors cursor-pointer">
+                            SV ALLERHEILIGEN
+                        </button>
+                        <button id="mcBtnGallier" onclick="setMatchcenterTeam('gallier')" class="px-4 py-2 font-display text-xs sm:text-sm font-bold tracking-widest transition-colors cursor-pointer">
+                            JUNGE GALLIER
+                        </button>
+                    </div>
+                    <a id="mcOefbLink" href="https://vereine.oefb.at/UsvOGETPflanzenschutzAllerheiligenW/Mannschaften/Saison-2026-27/KM/Spiele" target="_blank" rel="noopener noreferrer" class="bg-svaBlack text-svaYellow font-display text-xs sm:text-sm font-bold tracking-widest px-4 py-3 hover:bg-svaYellow hover:text-svaBlack transition-colors">
+                        ÖFB-SPIELPLAN &#8599;
+                    </a>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                <!-- Links: Letzte Ergebnisse & Nächste Spiele -->
-                <div class="lg:col-span-5 space-y-6">
-                    <div class="bg-svaDark border border-svaBorderDark p-6">
-                        <h3 class="font-display text-lg font-bold tracking-wider text-svaYellow mb-4 flex items-center justify-between">
-                            <span>SPIELPLAN &amp; ERGEBNISSE</span>
-                            <span id="mcLigaLabel" class="text-[11px] font-sans font-semibold text-neutral-400 uppercase tracking-widest"></span>
-                        </h3>
-                        <div id="mcMatchesList" class="divide-y divide-svaBorderDark"></div>
-                    </div>
+                <!-- Spiele & Ergebnisse -->
+                <div class="lg:col-span-6">
+                    <h3 class="font-display text-lg font-bold tracking-wider text-svaBlack mb-4">SPIELPLAN &amp; ERGEBNISSE</h3>
+                    <div id="mcMatchesList" class="space-y-3"></div>
                 </div>
 
-                <!-- Rechts: Tabelle -->
-                <div class="lg:col-span-7">
-                    <div class="bg-svaDark border border-svaBorderDark p-6 overflow-x-auto">
-                        <h3 class="font-display text-lg font-bold tracking-wider text-white mb-4 flex items-center justify-between">
-                            <span>AKTUELLE TABELLE (AUSZUG)</span>
-                            <span class="text-[11px] font-sans font-semibold text-neutral-400 uppercase tracking-widest">Saison 2026/27</span>
-                        </h3>
-                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <!-- Tabelle -->
+                <div class="lg:col-span-6">
+                    <h3 class="font-display text-lg font-bold tracking-wider text-svaBlack mb-4">AKTUELLE TABELLE</h3>
+                    <div class="overflow-x-auto border border-svaBorder">
+                        <table class="w-full text-left border-collapse text-sm">
                             <thead>
-                                <tr class="border-b border-svaBorderDark text-neutral-400 text-[11px] uppercase tracking-wider">
-                                    <th class="py-2.5 pr-2">#</th>
-                                    <th class="py-2.5 px-2">Verein</th>
-                                    <th class="py-2.5 px-2 text-center">Sp.</th>
-                                    <th class="py-2.5 px-2 text-center hidden sm:table-cell">S/U/N</th>
-                                    <th class="py-2.5 px-2 text-center">Tore</th>
-                                    <th class="py-2.5 pl-2 text-right text-svaYellow">Pkt.</th>
+                                <tr class="bg-svaBlack text-white font-display text-xs tracking-widest">
+                                    <th class="py-3 px-3 w-10">#</th>
+                                    <th class="py-3 px-3">VEREIN</th>
+                                    <th class="py-3 px-2.5 text-center">SP</th>
+                                    <th class="py-3 px-2.5 text-center">TD</th>
+                                    <th class="py-3 px-3 text-right text-svaYellow">PKT</th>
                                 </tr>
                             </thead>
-                            <tbody id="mcTableBody" class="divide-y divide-svaBorderDark/70"></tbody>
+                            <tbody id="mcTableBody" class="divide-y divide-svaBorder"></tbody>
                         </table>
                     </div>
                 </div>
@@ -762,39 +723,33 @@
     </section>
 
     <!-- =========================================================
-         6. 03 / UNSERE TEAMS – KADER (SV ALLERHEILIGEN & JUNGE GALLIER)
+         6. UNSERE TEAMS – GEMEINSAMER KADER (SAISON 2026/27)
     ========================================================== -->
     <section id="kader" class="py-16 md:py-24 bg-svaGray border-b border-svaBorder scroll-mt-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-5 border-b border-svaBlack mb-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-svaBlack mb-8">
                 <div>
-                    <span class="text-xs font-bold tracking-[0.2em] text-neutral-500 uppercase block mb-1">Kampfmannschaft I &amp; II</span>
+                    <span class="text-xs font-bold tracking-[0.2em] text-neutral-500 uppercase block mb-1">Gemeinsamer Kader • Saison 2026/27</span>
                     <h2 class="font-display text-3xl md:text-4xl font-bold text-svaBlack leading-none">
-                        <span class="text-svaYellow bg-svaBlack px-2 py-0.5 mr-2 text-2xl md:text-3xl align-middle">03</span>
                         UNSERE TEAMS
                     </h2>
                 </div>
-                <!-- Team-Umschalter -->
-                <div class="inline-flex border border-svaBlack bg-white p-1 self-start lg:self-auto">
-                    <button id="kaderBtnSva" onclick="setKaderTeam('sva')" class="px-4 py-2 font-display text-xs sm:text-sm font-bold tracking-widest transition-colors cursor-pointer">
-                        SV ALLERHEILIGEN
-                    </button>
-                    <button id="kaderBtnGallier" onclick="setKaderTeam('gallier')" class="px-4 py-2 font-display text-xs sm:text-sm font-bold tracking-widest transition-colors cursor-pointer">
-                        JUNGE GALLIER ALLERHEILIGEN
-                    </button>
-                </div>
+                <span class="text-xs text-neutral-500 uppercase tracking-widest">SV Allerheiligen &amp; Junge Gallier</span>
             </div>
 
             <!-- Positionsfilter -->
             <div id="kaderPositionBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar mb-8"></div>
 
-            <!-- Spieler-Raster -->
-            <div id="kaderGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+            <!-- Spieler-Raster (kompakte Vorschau) -->
+            <div id="kaderGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+            <!-- Button zum Öffnen des gesamten Kaders im Fenster -->
+            <div id="kaderActionWrap" class="mt-8 text-center"></div>
         </div>
     </section>
 
     <!-- =========================================================
-         6b. 04 / UNSER NACHWUCHS & BILDERGALERIE (INKL. 27 WEIHNACHTSFEIER-FOTOS)
+         6b. UNSER NACHWUCHS & BILDERGALERIE (INKL. 27 WEIHNACHTSFEIER-FOTOS)
     ========================================================== -->
     <section id="nachwuchs" class="py-16 md:py-24 bg-white border-b border-svaBorder scroll-mt-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -802,7 +757,6 @@
                 <div>
                     <span class="text-xs font-bold tracking-[0.2em] text-neutral-500 uppercase block mb-1">Jugendabteilung &amp; Vereinsleben</span>
                     <h2 class="font-display text-3xl md:text-4xl font-bold text-svaBlack leading-none">
-                        <span class="text-svaYellow bg-svaBlack px-2 py-0.5 mr-2 text-2xl md:text-3xl align-middle">04</span>
                         UNSER NACHWUCHS &amp; BILDERGALERIE
                     </h2>
                 </div>
@@ -854,7 +808,7 @@
     </section>
 
     <!-- =========================================================
-         7. 05 / SPONSOREN-ÜBERSICHT (RASTER MIT LOGO, NAME & WEBSITE)
+         7. SPONSOREN-ÜBERSICHT (RASTER MIT LOGO, NAME & WEBSITE)
     ========================================================== -->
     <section id="sponsoren" class="py-16 md:py-24 bg-svaGray border-b border-svaBorder scroll-mt-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -862,7 +816,6 @@
                 <div>
                     <span class="text-xs font-bold tracking-[0.2em] text-neutral-500 uppercase block mb-1">Gemeinsam stark für Allerheiligen</span>
                     <h2 class="font-display text-3xl md:text-4xl font-bold text-svaBlack leading-none">
-                        <span class="text-svaYellow bg-svaBlack px-2 py-0.5 mr-2 text-2xl md:text-3xl align-middle">05</span>
                         OFFIZIELLE PARTNER &amp; SPONSOREN
                     </h2>
                 </div>
@@ -937,7 +890,7 @@
          MODALS (UNIVERSAL-MODAL & VOLLBILD-LIGHTBOX)
     ========================================================== -->
     <div id="genericModal" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'genericModal')">
-        <div class="modal-panel bg-white text-svaBlack w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-svaBlack shadow-2xl">
+        <div id="genericModalPanel" class="modal-panel bg-white text-svaBlack w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-svaBlack shadow-2xl">
             <div class="sticky top-0 z-10 bg-svaBlack text-white px-6 py-4 flex items-center justify-between border-b border-svaBorderDark">
                 <span id="modalSubtitle" class="font-display text-xs tracking-[0.2em] text-svaYellow uppercase">SV ALLERHEILIGEN</span>
                 <button onclick="closeGenericModal()" class="text-neutral-400 hover:text-svaYellow transition-colors p-1 cursor-pointer" aria-label="Schließen">
@@ -983,6 +936,7 @@
         --------------------------------------------------------- */
         const mainHeader = document.getElementById('mainHeader');
         window.addEventListener('scroll', () => {
+            if (!mainHeader) return;
             if (window.scrollY > 36) mainHeader.classList.add('is-scrolled');
             else mainHeader.classList.remove('is-scrolled');
         }, { passive: true });
@@ -992,13 +946,16 @@
         const menuIconOpen = document.getElementById('menuIconOpen');
         const menuIconClose = document.getElementById('menuIconClose');
 
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-            menuIconOpen.classList.toggle('hidden');
-            menuIconClose.classList.toggle('hidden');
-        });
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                menuIconOpen.classList.toggle('hidden');
+                menuIconClose.classList.toggle('hidden');
+            });
+        }
 
         function closeMobileMenu() {
+            if (!mobileMenu) return;
             mobileMenu.classList.add('hidden');
             menuIconOpen.classList.remove('hidden');
             menuIconClose.classList.add('hidden');
@@ -1009,8 +966,8 @@
         }
 
         // Springt zu "Unsere Teams" und aktiviert direkt die gewünschte Mannschaft
+        // Springt zu "Unsere Teams" und wählt im Matchcenter das jeweilige Team vor
         function jumpToTeam(teamKey) {
-            setKaderTeam(teamKey);
             setMatchcenterTeam(teamKey);
             document.getElementById('kader').scrollIntoView({ behavior: 'smooth' });
         }
@@ -1028,7 +985,7 @@
                 ctaAction: () => openNewsModal(1),
                 img: 'Feiertage.png',
                 isFeiertage: true,
-                shortLabel: '01 / Frohe Weihnachten'
+                shortLabel: 'Frohe Weihnachten'
             },
             {
                 tag: 'VEREIN • BILDERGALERIE',
@@ -1040,27 +997,27 @@
                 img: 'W1 (22).jpg',
                 weihnachtsfeierNum: 22,
                 credit: '© DI Johann Stückler',
-                shortLabel: '02 / Weihnachtsfeier'
+                shortLabel: 'Weihnachtsfeier'
             },
             {
                 tag: 'KAMPFMANNSCHAFT I • SV ALLERHEILIGEN',
-                date: 'SAISON 2026/27',
-                title: 'FLUTLICHT-ATMOSPHÄRE IM SPORTSTADION',
-                subtitle: 'Volle Tribüne, maximale Intensität: Der SV Allerheiligen empfängt den SC Kalsdorf zum Heimspiel-Schlager.',
+                date: '05. MÄRZ 2027 • 19:00 UHR',
+                title: 'FRÜHJAHRSAUFTAKT GEGEN ATSV WOLFSBERG',
+                subtitle: 'Volle Tribüne, maximale Intensität: Der SV Allerheiligen empfängt den ATSV Wolfsberg zum ersten Heimspiel im Frühjahr.',
                 ctaText: 'SPIELINFOS ANSEHEN',
                 ctaAction: () => openMatchdayModal('sva'),
                 img: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1800&q=80',
-                shortLabel: '03 / Kampfmannschaft I'
+                shortLabel: 'Kampfmannschaft I'
             },
             {
                 tag: 'KAMPFMANNSCHAFT II • JUNGE GALLIER',
-                date: 'SAISON 2026/27',
-                title: 'JUNGE GALLIER: VOLLE POWER IM FRÜHJAHR',
-                subtitle: 'Hungrig, dynamisch und aus dem eigenen Nachwuchs: Unsere Jungen Gallier wollen im Heimspiel gegen Gabersdorf nachlegen.',
-                ctaText: 'ZUM KADER',
-                ctaAction: () => jumpToTeam('gallier'),
+                date: '13. MÄRZ 2027 • 16:00 UHR',
+                title: 'JUNGE GALLIER STARTEN GEGEN SV STRASS',
+                subtitle: 'Hungrig, dynamisch und aus dem eigenen Nachwuchs: Unsere Jungen Gallier wollen im Heimspiel gegen den SV Straß voll punkten.',
+                ctaText: 'SPIELINFOS ANSEHEN',
+                ctaAction: () => openMatchdayModal('gallier'),
                 img: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1800&q=80',
-                shortLabel: '04 / Junge Gallier'
+                shortLabel: 'Junge Gallier'
             },
             {
                 tag: 'UNSER NACHWUCHS',
@@ -1070,7 +1027,7 @@
                 ctaText: 'MEHR ZUM NACHWUCHS',
                 ctaAction: () => document.getElementById('nachwuchs').scrollIntoView({ behavior: 'smooth' }),
                 img: 'https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1800&q=80',
-                shortLabel: '05 / Nachwuchs'
+                shortLabel: 'Nachwuchs'
             }
         ];
 
@@ -1178,29 +1135,22 @@
         // Touch-Swipe Unterstützung für den Hero-Slider
         let touchStartX = 0;
         const heroEl = document.getElementById('heroSlider');
-        heroEl.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-        heroEl.addEventListener('touchend', (e) => {
-            const diff = e.changedTouches[0].screenX - touchStartX;
-            if (Math.abs(diff) > 45) {
-                if (diff < 0) nextSlide();
-                else prevSlide();
-            }
-        }, { passive: true });
+        if (heroEl) {
+            heroEl.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+            heroEl.addEventListener('touchend', (e) => {
+                const diff = e.changedTouches[0].screenX - touchStartX;
+                if (Math.abs(diff) > 45) {
+                    if (diff < 0) nextSlide();
+                    else prevSlide();
+                }
+            }, { passive: true });
+        }
 
         /* ---------------------------------------------------------
-           3. LIVE-COUNTDOWNS FÜR BEIDE KAMPFMANNSCHAFTEN (INKL. DATUM)
+           3. LIVE-COUNTDOWNS FÜR BEIDE KAMPFMANNSCHAFTEN
         --------------------------------------------------------- */
-        function getNextWeekdayDate(targetWeekday, hour, minute) {
-            const now = new Date();
-            const d = new Date(now);
-            let daysAhead = (targetWeekday - now.getDay() + 7) % 7;
-            d.setDate(now.getDate() + daysAhead);
-            d.setHours(hour, minute, 0, 0);
-            if (d.getTime() <= now.getTime()) {
-                d.setDate(d.getDate() + 7);
-            }
-            return d;
-        }
+        const match1Date = new Date('2027-03-05T19:00:00');
+        const match2Date = new Date('2027-03-13T16:00:00');
 
         function formatMatchDate(dateObj) {
             const days = ['So.', 'Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.'];
@@ -1213,32 +1163,33 @@
             return `${dayName}, ${dd}.${mm}.${yyyy} • ${hh}:${min} Uhr`;
         }
 
-        // Nächster Freitag 19:00 Uhr (KM I) & Samstag 16:00 Uhr (KM II)
-        const match1Date = getNextWeekdayDate(5, 19, 0);
-        const match2Date = getNextWeekdayDate(6, 16, 0);
-
-        // Exaktes Spieldatum immer sichtbar neben beiden Countdowns eintragen
-        document.getElementById('match1DateText').textContent = formatMatchDate(match1Date);
-        document.getElementById('match2DateText').textContent = formatMatchDate(match2Date);
-
-        function updateSingleCountdown(targetDate, dId, hId, mId, sId) {
-            const diff = Math.max(0, targetDate.getTime() - Date.now());
+        function updateSingleCountdown(targetDate, prefix) {
+            const now = new Date();
+            const diff = Math.max(0, targetDate - now);
             const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-            const s = Math.floor((diff % (1000 * 60)) / 1000);
-            document.getElementById(dId).textContent = String(d).padStart(2, '0');
-            document.getElementById(hId).textContent = String(h).padStart(2, '0');
-            document.getElementById(mId).textContent = String(m).padStart(2, '0');
-            document.getElementById(sId).textContent = String(s).padStart(2, '0');
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / (1000 * 60)) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+
+            const dEl = document.getElementById(`${prefix}Days`);
+            if (!dEl) return;
+            dEl.textContent = String(d).padStart(2, '0');
+            document.getElementById(`${prefix}Hours`).textContent = String(h).padStart(2, '0');
+            document.getElementById(`${prefix}Mins`).textContent = String(m).padStart(2, '0');
+            document.getElementById(`${prefix}Secs`).textContent = String(s).padStart(2, '0');
         }
 
         function updateAllCountdowns() {
-            updateSingleCountdown(match1Date, 'cd1Days', 'cd1Hours', 'cd1Mins', 'cd1Secs');
-            updateSingleCountdown(match2Date, 'cd2Days', 'cd2Hours', 'cd2Mins', 'cd2Secs');
+            updateSingleCountdown(match1Date, 'cd1');
+            updateSingleCountdown(match2Date, 'cd2');
         }
-        setInterval(updateAllCountdowns, 1000);
+
+        const m1Disp = document.getElementById('match1DateDisplay');
+        const m2Disp = document.getElementById('match2DateDisplay');
+        if (m1Disp) m1Disp.textContent = formatMatchDate(match1Date);
+        if (m2Disp) m2Disp.textContent = formatMatchDate(match2Date);
         updateAllCountdowns();
+        setInterval(updateAllCountdowns, 1000);
 
         /* ---------------------------------------------------------
            4. STORIES & NEWS (INKL. ORIGINALBERICHT & WEIHNACHTSFEIER)
@@ -1250,88 +1201,84 @@
                 date: '24. Dezember 2026',
                 readTime: '1 Min. Lesezeit',
                 title: 'Frohe Weihnachten und einen guten Rutsch ins neue Jahr!',
-                excerpt: 'Ein ereignisreiches Jahr 2026 neigt sich dem Ende zu. Wir bedanken uns herzlich bei allen Fans, Mitgliedern, Sponsoren und Ehrenamtlichen.',
+                excerpt: 'Ein ereignisreiches Jahr 2026 neigt sich dem Ende zu. Wir möchten uns herzlich bei euch allen bedanken – für eure treue Unterstützung und euren unermüdlichen Einsatz.',
+                img: 'Feiertage.png',
+                isFeiertage: true,
                 lead: 'Liebe Fans, Mitglieder, Sponsoren und Freunde des SV Allerheiligen,',
-                body: [
+                paragraphs: [
                     'ein ereignisreiches Jahr 2026 neigt sich dem Ende zu. Wir möchten uns herzlich bei euch allen bedanken – für eure treue Unterstützung und den unermüdlichen Einsatz aller Ehrenamtlichen, Trainer und Spieler vom Nachwuchs bis zu den Kampfmannschaften.',
                     'Wir wünschen euch und euren Familien frohe, besinnliche Feiertage sowie Gesundheit, Glück und einen guten Rutsch ins Jahr 2027!',
                     'Wir freuen uns darauf, euch schon bald wieder im Sportstadion Allerheiligen begrüßen zu dürfen.'
-                ],
-                img: 'Feiertage.png',
-                isFeiertage: true,
-                featured: true
+                ]
             },
             {
                 id: 2,
                 category: 'Verein',
-                date: 'Dezember 2026',
-                readTime: '27 Fotos',
-                title: 'Weihnachtsfeier des SV Allerheiligen – Alle 27 Fotos',
-                excerpt: 'Gemeinsamer Jahresausklang in gelb-schwarzer Familie: Die schönsten Momente unserer Weihnachtsfeier in der großen Fotogalerie.',
-                lead: 'Ein stimmungsvoller Abend im Zeichen unserer gelb-schwarzen Vereinsfamilie.',
-                body: [
-                    'Gemeinsam mit Spielern, Trainern, Funktionären, Sponsoren und treuen Wegbegleitern ließen wir ein intensives Fußballjahr 2026 gebührend ausklingen.',
-                    'Ein besonderer Dank gilt Fotograf DI Johann Stückler, der die schönsten Augenblicke des Abends in 27 stimmungsvollen Aufnahmen festgehalten hat.'
-                ],
+                date: '20. Dezember 2026',
+                readTime: '2 Min. Lesezeit',
+                title: 'Bilder von der Weihnachtsfeier des SV Allerheiligen',
+                excerpt: 'Gemeinsamer Jahresausklang in gelb-schwarzer Runde: Alle 27 Fotos von unserer Weihnachtsfeier – fotografiert von DI Johann Stückler.',
                 img: 'W1 (22).jpg',
                 weihnachtsfeierNum: 22,
-                credit: '© DI Johann Stückler',
-                hasWeihnachtsGallery: true
+                credit: 'Foto: © DI Johann Stückler',
+                hasWeihnachtsfeierGallery: true,
+                lead: 'Ein stimmungsvoller Abend für die gesamte ASV-Familie!',
+                paragraphs: [
+                    'Zahlreiche Spieler, Trainer, Funktionäre, Sponsoren und Freunde des Vereins kamen zusammen, um das Fußballjahr 2026 in gemütlicher Atmosphäre ausklingen zu lassen.',
+                    'Alle 27 Bilder des Abends (© DI Johann Stückler) findet ihr direkt hier im Bericht sowie in voller Auflösung in unserer Bildergalerie.'
+                ]
             },
             {
                 id: 3,
                 category: 'Kampfmannschaft',
-                date: '15. Dezember 2026',
+                date: '18. Dezember 2026',
                 readTime: '2 Min. Lesezeit',
-                title: 'Vorbereitungsplan für das Frühjahr 2027 steht',
-                excerpt: 'Intensive Einheiten und attraktive Testspiele: So bereitet sich unsere Kampfmannschaft I auf den Rückrundenstart vor.',
-                lead: 'Mit voller Energie in Richtung Frühjahrssaison 2027.',
-                body: [
-                    'Das Trainerteam des SV Allerheiligen hat das Vorbereitungsprogramm für die kommenden Wochen fixiert. Neben intensiven Athletik- und Taktikeinheiten stehen mehrere hochkarätige Testspiele am Programm.',
-                    'Das erste Heimspiel im Sportstadion Allerheiligen verspricht bereits wieder echte Flutlicht-Atmosphäre.'
-                ],
-                img: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=80'
+                title: 'Frühjahrsauftakt fixiert: Heimspiel gegen ATSV Wolfsberg',
+                excerpt: 'Am Freitag, 5. März 2027 um 19:00 Uhr startet der SV Allerheiligen unter Flutlicht gegen den ATSV Wolfsberg in die Frühjahrssaison.',
+                img: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=80',
+                lead: 'Die Vorbereitung auf das Frühjahr 2027 nimmt Formen an.',
+                paragraphs: [
+                    'In der Regionalliga Süd startet unsere Kampfmannschaft I am 5. März 2027 mit einem Heimspiel gegen den ATSV Wolfsberg im Sportstadion Allerheiligen.',
+                    'Nach intensiver Wintervorbereitung will die Mannschaft von Trainer Zoran Begic vor heimischem Publikum sofort voll anschreiben.'
+                ]
             },
             {
                 id: 4,
                 category: 'Junge Gallier',
-                date: '10. Dezember 2026',
+                date: '15. Dezember 2026',
                 readTime: '2 Min. Lesezeit',
-                title: 'Junge Gallier ziehen starke Herbstbilanz',
-                excerpt: 'Mutiger Offensivfußball und zahlreiche Eigenbauspieler: Unsere Kampfmannschaft II blickt zufrieden auf den Herbst zurück.',
-                lead: 'Die Entwicklung unserer jungen Garde macht Lust auf mehr.',
-                body: [
-                    'Mit einem der jüngsten Kader der Liga zeigten die Jungen Gallier Allerheiligen im Herbst beeindruckende Leistungen und sammelten wichtige Punkte.',
-                    'Besonders erfreulich ist die nahtlose Integration mehrerer Talente aus der eigenen U17.'
-                ],
-                img: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=80'
+                title: 'Junge Gallier empfangen zum Auftakt den SV Straß',
+                excerpt: 'Unsere Kampfmannschaft II startet am Samstag, 13. März 2027 in der Gebietsliga West mit einem Heimspiel gegen den SV Straß.',
+                img: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=80',
+                lead: 'Voller Fokus auf das Frühjahr in der Gebietsliga West.',
+                paragraphs: [
+                    'Mit 15 Punkten aus dem Herbst überwintern die Jungen Gallier im gesicherten Mittelfeld der Gebietsliga West.',
+                    'Zum Auftakt wartet am 13. März 2027 mit dem SV Straß gleich ein echtes Highlight im Sportstadion Allerheiligen.'
+                ]
             },
             {
                 id: 5,
                 category: 'Nachwuchs',
-                date: '04. Dezember 2026',
+                date: '12. Dezember 2026',
                 readTime: '2 Min. Lesezeit',
-                title: 'Hallenturnier-Saison: Starke Auftritte unserer Jugendteams',
-                excerpt: 'Von den Bambinis bis zur U15 waren unsere gelb-schwarzen Nachwuchskicker bei den ersten Winterturnieren erfolgreich im Einsatz.',
-                lead: 'Einsatzfreude, Fairplay und viele Tore in der Halle.',
-                body: [
-                    'Unsere Nachwuchsmannschaften präsentierten sich bei den ersten Hallenturnieren in hervorragender Form und sorgten für großen Jubel bei den mitgereisten Eltern und Fans.',
-                    'Interessierte Kinder und Jugendliche sind jederzeit herzlich zu einem kostenlosen Schnuppertraining eingeladen.'
-                ],
-                img: 'https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1200&q=80'
+                title: 'SAZ-Nachwuchs glänzt beim Hallenturnier',
+                excerpt: 'Starke Auftritte unserer jüngsten Talente: Die U8 holte sich Rang zwei, die U7 jubelte über einen hervorragenden dritten Platz.',
+                img: 'https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1200&q=80',
+                lead: 'Großer Jubel in unserer Nachwuchsabteilung!',
+                paragraphs: [
+                    'Mit viel Spielfreude, Einsatz und tollem Teamgeist überzeugten unsere SAZ-Nachwuchsmannschaften beim jüngsten Hallenturnier.',
+                    'Ein großes Dankeschön gilt allen Trainerinnen, Trainern und Eltern für die großartige Unterstützung am Spielfeldrand.'
+                ]
             }
         ];
 
         const newsCategories = ['Alle', 'Verein', 'Kampfmannschaft', 'Junge Gallier', 'Nachwuchs'];
         let activeNewsCategory = 'Alle';
 
-        function renderNews(category = activeNewsCategory) {
-            activeNewsCategory = category;
-            const filterBar = document.getElementById('newsFilterBar');
-            const grid = document.getElementById('newsGrid');
-
-            filterBar.innerHTML = newsCategories.map(cat => `
-                <button onclick="renderNews('${cat}')" class="px-4 py-2 font-display text-xs font-bold tracking-widest uppercase border transition-colors whitespace-nowrap cursor-pointer ${cat === activeNewsCategory ? 'bg-svaBlack text-svaYellow border-svaBlack' : 'bg-white text-svaBlack border-svaBorder hover:border-svaBlack'}">
+        function renderNews(category) {
+            activeNewsCategory = category || 'Alle';
+            document.getElementById('newsFilterBar').innerHTML = newsCategories.map(cat => `
+                <button onclick="renderNews('${cat}')" class="px-4 py-1.5 font-display text-xs font-bold tracking-widest uppercase border transition-colors whitespace-nowrap cursor-pointer ${cat === activeNewsCategory ? 'bg-svaBlack text-svaYellow border-svaBlack' : 'bg-white text-svaBlack border-svaBorder hover:border-svaBlack'}">
                     ${cat}
                 </button>
             `).join('');
@@ -1340,34 +1287,34 @@
                 ? newsArticles
                 : newsArticles.filter(a => a.category === activeNewsCategory);
 
-            grid.innerHTML = filtered.map((article, idx) => {
-                const isLeadCard = activeNewsCategory === 'Alle' && idx === 0;
+            document.getElementById('newsGrid').innerHTML = filtered.map((article, index) => {
+                const isFeatured = index === 0 && activeNewsCategory === 'Alle';
                 const onerrorAttr = article.isFeiertage
                     ? 'handleFeiertageError(this)'
                     : (article.weihnachtsfeierNum ? `handleWeihnachtsfeierError(this, ${article.weihnachtsfeierNum})` : "this.style.display='none'");
 
                 return `
-                <article onclick="openNewsModal(${article.id})" class="editorial-card group bg-white border border-svaBorder hover:border-svaBlack transition-all duration-300 cursor-pointer flex flex-col ${isLeadCard ? 'md:col-span-2 lg:col-span-2' : ''}">
-                    <div class="editorial-img-wrap relative aspect-[1920/1358] w-full">
+                <article onclick="openNewsModal(${article.id})" class="editorial-card bg-white border border-svaBorder hover:border-svaBlack transition-colors cursor-pointer flex flex-col ${isFeatured ? 'md:col-span-2 lg:col-span-2' : ''}">
+                    <div class="editorial-img-wrap aspect-[1920/1358] w-full relative">
                         <img src="${article.img}" alt="${article.title}" onerror="${onerrorAttr}" class="w-full h-full object-cover object-center">
-                        <span class="absolute top-3 left-3 bg-svaYellow text-svaBlack font-display text-[11px] font-bold tracking-[0.18em] px-2.5 py-1">
+                        <span class="absolute top-3 left-3 bg-svaYellow text-svaBlack font-display text-[11px] font-bold tracking-widest px-2.5 py-0.5 uppercase">
                             ${article.category}
                         </span>
-                        ${article.credit ? `<span class="absolute bottom-2.5 right-2.5 bg-svaBlack/85 text-white text-[10px] font-medium tracking-wider px-2.5 py-0.5">Foto: ${article.credit}</span>` : ''}
+                        ${article.credit ? `<span class="absolute bottom-2.5 right-2.5 bg-svaBlack/80 text-white text-[10px] tracking-wider px-2.5 py-0.5">${article.credit}</span>` : ''}
                     </div>
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
                             <div class="text-[11px] font-semibold uppercase tracking-widest text-neutral-500 mb-2">
                                 ${article.date} • ${article.readTime}
                             </div>
-                            <h3 class="font-display ${isLeadCard ? 'text-2xl sm:text-3xl' : 'text-xl'} font-bold text-svaBlack group-hover:text-neutral-700 leading-tight mb-3">
+                            <h3 class="font-display ${isFeatured ? 'text-2xl sm:text-3xl' : 'text-xl'} font-bold text-svaBlack leading-tight mb-3">
                                 ${article.title}
                             </h3>
                             <p class="text-sm text-neutral-600 leading-relaxed mb-5">
                                 ${article.excerpt}
                             </p>
                         </div>
-                        <span class="font-display text-xs font-bold tracking-[0.18em] text-svaBlack group-hover:text-neutral-600 inline-flex items-center gap-1.5">
+                        <span class="font-display text-xs font-bold tracking-widest text-svaBlack uppercase inline-flex items-center gap-1.5">
                             BERICHT LESEN <span class="text-svaYellow bg-svaBlack px-1.5 py-0.5">&rarr;</span>
                         </span>
                     </div>
@@ -1376,24 +1323,36 @@
             }).join('');
         }
 
-        function openNewsModal(articleId) {
-            const article = newsArticles.find(a => a.id === articleId);
+        function copyArticleLink(btn) {
+            const tempInput = document.createElement('input');
+            tempInput.value = window.location.href;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            const orig = btn.textContent;
+            btn.textContent = 'LINK KOPIERT ✓';
+            setTimeout(() => { btn.textContent = orig; }, 2000);
+        }
+
+        function openNewsModal(id) {
+            const article = newsArticles.find(a => a.id === id);
             if (!article) return;
 
             const onerrorAttr = article.isFeiertage
                 ? 'handleFeiertageError(this)'
                 : (article.weihnachtsfeierNum ? `handleWeihnachtsfeierError(this, ${article.weihnachtsfeierNum})` : "this.style.display='none'");
 
-            const galleryPreviewHTML = article.hasWeihnachtsGallery ? `
+            const galleryPreviewHTML = article.hasWeihnachtsfeierGallery ? `
                 <div class="mt-8 pt-6 border-t border-svaBorder">
-                    <div class="flex items-center justify-between mb-4">
-                        <h3 class="font-display text-lg font-bold text-svaBlack">FOTOGALERIE WEIHNACHTSFEIER (27 FOTOS)</h3>
-                        <span class="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">Foto: © DI Johann Stückler</span>
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <h4 class="font-display text-lg font-bold text-svaBlack">FOTOVORSCHAU (27 BILDER)</h4>
+                        <span class="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">© DI Johann Stückler</span>
                     </div>
                     <div class="grid grid-cols-3 gap-2.5 mb-5">
-                        ${[22, 1, 2, 3, 4, 5].map(num => `
-                            <button onclick="closeGenericModal(); openLightbox('weihnachtsfeier', ${num - 1})" class="aspect-[1920/1358] overflow-hidden bg-svaBlack group cursor-pointer relative">
-                                <img src="W1 (${num}).jpg" alt="Weihnachtsfeier des SV Allerheiligen" onerror="handleWeihnachtsfeierError(this, ${num})" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        ${[1, 5, 10, 15, 22, 27].map(num => `
+                            <button onclick="closeGenericModal(); openLightbox('weihnachtsfeier', ${num - 1})" class="aspect-[1920/1358] bg-svaBlack overflow-hidden border border-svaBorder hover:border-svaBlack cursor-pointer">
+                                <img src="W1 (${num}).jpg" alt="Weihnachtsfeier 2026" onerror="handleWeihnachtsfeierError(this, ${num})" class="w-full h-full object-cover hover:scale-105 transition-transform">
                             </button>
                         `).join('')}
                     </div>
@@ -1405,196 +1364,264 @@
 
             document.getElementById('modalSubtitle').textContent = `${article.category.toUpperCase()} • ${article.date.toUpperCase()}`;
             document.getElementById('modalContent').innerHTML = `
-                <div class="aspect-[1920/1358] w-full bg-svaBlack mb-6 overflow-hidden relative">
+                <div class="aspect-[1920/1358] w-full bg-svaBlack overflow-hidden mb-6 relative">
                     <img src="${article.img}" alt="${article.title}" onerror="${onerrorAttr}" class="w-full h-full object-cover object-center">
-                    ${article.credit ? `<span class="absolute bottom-3 right-3 bg-svaBlack/85 text-white text-[11px] font-medium tracking-wider px-3 py-1">Foto: ${article.credit}</span>` : ''}
+                    ${article.credit ? `<span class="absolute bottom-2.5 right-2.5 bg-svaBlack/85 text-white text-[11px] px-2.5 py-1">${article.credit}</span>` : ''}
                 </div>
-                <div class="flex flex-wrap items-center gap-3 text-xs text-neutral-500 mb-3">
-                    <span class="bg-svaYellow text-svaBlack font-display font-bold tracking-widest px-2.5 py-0.5 uppercase">${article.category}</span>
-                    <span class="uppercase tracking-wider">${article.date} • ${article.readTime}</span>
+                <div class="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-neutral-500 mb-3">
+                    <span class="bg-svaYellow text-svaBlack px-2 py-0.5 font-display font-bold">${article.category}</span>
+                    <span>${article.date} • ${article.readTime}</span>
                 </div>
                 <h2 class="font-display text-2xl sm:text-3xl font-bold text-svaBlack leading-tight mb-5">${article.title}</h2>
-                <p class="text-base font-semibold text-svaBlack border-l-4 border-svaYellow pl-4 py-1 mb-5 leading-relaxed">
-                    ${article.lead}
-                </p>
+                <p class="border-l-4 border-svaYellow pl-4 font-semibold text-base text-svaBlack mb-5 leading-relaxed">${article.lead}</p>
                 <div class="space-y-4 text-sm sm:text-base text-neutral-700 leading-relaxed">
-                    ${article.body.map(p => `<p>${p}</p>`).join('')}
+                    ${article.paragraphs.map(p => `<p>${p}</p>`).join('')}
                 </div>
                 ${galleryPreviewHTML}
                 <div class="mt-8 pt-5 border-t border-svaBorder flex items-center justify-between gap-4">
-                    <button id="copyArticleBtn" onclick="copyArticleLink('${article.title.replace(/'/g, "\\'")}')" class="border border-svaBlack text-svaBlack font-display text-xs font-bold tracking-widest px-4 py-2.5 hover:bg-svaBlack hover:text-svaYellow transition-colors cursor-pointer">
+                    <button onclick="copyArticleLink(this)" class="border border-svaBlack px-4 py-2 font-display text-xs font-bold tracking-widest hover:bg-svaBlack hover:text-svaYellow transition-colors cursor-pointer">
                         LINK KOPIEREN
                     </button>
                     <button onclick="closeGenericModal()" class="text-xs font-semibold uppercase tracking-widest text-neutral-500 hover:text-svaBlack cursor-pointer">
-                        Schließen
+                        SCHLIESSEN
                     </button>
                 </div>
             `;
             openGenericModal();
         }
 
-        function copyArticleLink(title) {
-            const tempInput = document.createElement('input');
-            tempInput.value = window.location.href.split('#')[0] + '#news';
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            try { document.execCommand('copy'); } catch (err) {}
-            document.body.removeChild(tempInput);
-            const btn = document.getElementById('copyArticleBtn');
-            if (btn) {
-                btn.textContent = 'LINK KOPIERT ✓';
-                setTimeout(() => { btn.textContent = 'LINK KOPIEREN'; }, 2200);
-            }
-        }
-
         /* ---------------------------------------------------------
-           5. MATCHCENTER (SV ALLERHEILIGEN & JUNGE GALLIER)
+           5. MATCHCENTER (SPIELPLÄNE & TABELLEN SAISON 2026/27)
         --------------------------------------------------------- */
         const matchcenterData = {
             sva: {
-                liga: 'Landesliga Steiermark',
+                league: 'Regionalliga Süd • Saison 2026/27',
+                oefbUrl: 'https://vereine.oefb.at/UsvOGETPflanzenschutzAllerheiligenW/Mannschaften/Saison-2026-27/KM/Spiele',
                 matches: [
-                    { status: 'BEENDET', date: 'Runde 17', home: 'SV Allerheiligen', away: 'ASK Köflach', score: '3 : 1', isWin: true },
-                    { status: 'BEENDET', date: 'Runde 16', home: 'FC Weinland Gamlitz', away: 'SV Allerheiligen', score: '1 : 2', isWin: true },
-                    { status: 'NÄCHSTES SPIEL', date: 'Runde 18', home: 'SV Allerheiligen', away: 'SC Kalsdorf', score: 'VS', isUpcoming: true }
+                    { date: 'Fr., 05.03.2027 • 19:00', home: 'SV Allerheiligen', away: 'ATSV Wolfsberg', score: 'vs.', status: 'Nächstes Heimspiel', highlight: true },
+                    { date: 'Fr., 06.11.2026 • 19:00', home: 'SV Lafnitz', away: 'SV Allerheiligen', score: '5 : 2', status: 'Beendet' },
+                    { date: 'Fr., 30.10.2026 • 19:00', home: 'SV Allerheiligen', away: 'FC Gleisdorf 09', score: '0 : 2', status: 'Beendet' },
+                    { date: 'Fr., 23.10.2026 • 19:00', home: 'SV Tillmitsch', away: 'SV Allerheiligen', score: '3 : 1', status: 'Beendet' },
+                    { date: 'Fr., 02.10.2026 • 19:00', home: 'SV Allerheiligen', away: 'SC Kalsdorf', score: '3 : 0', status: 'Heimsieg' }
                 ],
                 table: [
-                    { pos: 1, team: 'SV Allerheiligen', sp: 17, sun: '12/3/2', goals: '38:15', pts: 39, isOwn: true },
-                    { pos: 2, team: 'SC Kalsdorf', sp: 17, sun: '11/4/2', goals: '34:16', pts: 37 },
-                    { pos: 3, team: 'SV Tillmitsch', sp: 17, sun: '10/4/3', goals: '31:18', pts: 34 },
-                    { pos: 4, team: 'ASK Köflach', sp: 17, sun: '9/3/5', goals: '27:22', pts: 30 },
-                    { pos: 5, team: 'SV Lebring', sp: 17, sun: '8/5/4', goals: '25:20', pts: 29 }
+                    { pos: 1, team: 'Deutschlandsberger SC', sp: 14, td: '+9', pkt: 26 },
+                    { pos: 2, team: 'SC Weiz', sp: 14, td: '+10', pkt: 24 },
+                    { pos: 3, team: 'SV Lafnitz', sp: 14, td: '+5', pkt: 22 },
+                    { pos: 4, team: 'SC Kalsdorf', sp: 14, td: '0', pkt: 19 },
+                    { pos: 5, team: 'Eggendorf / Hartberg Amat.', sp: 14, td: '-5', pkt: 17 },
+                    { pos: 6, team: 'SV Tillmitsch', sp: 14, td: '-6', pkt: 15 },
+                    { pos: 7, team: 'FC Gleisdorf 09', sp: 14, td: '-7', pkt: 14 },
+                    { pos: 8, team: 'SV Allerheiligen', sp: 14, td: '-6', pkt: 12, isOwn: true }
                 ]
             },
             gallier: {
-                liga: 'Gebietsliga Süd',
+                league: 'Gebietsliga West • Saison 2026/27',
+                oefbUrl: 'https://vereine.oefb.at/UsvOGETPflanzenschutzAllerheiligenW/Mannschaften/Saison-2026-27/KM-II/Spiele',
                 matches: [
-                    { status: 'BEENDET', date: 'Runde 15', home: 'Junge Gallier Allerheiligen', away: 'SV Straß', score: '2 : 0', isWin: true },
-                    { status: 'BEENDET', date: 'Runde 14', home: 'USV St. Veit', away: 'Junge Gallier Allerheiligen', score: '2 : 2', isWin: false },
-                    { status: 'NÄCHSTES SPIEL', date: 'Runde 16', home: 'Junge Gallier Allerheiligen', away: 'USV Gabersdorf', score: 'VS', isUpcoming: true }
+                    { date: 'Sa., 13.03.2027 • 16:00', home: 'Junge Gallier Allerheiligen', away: 'SV Straß', score: 'vs.', status: 'Nächstes Heimspiel', highlight: true },
+                    { date: 'Fr., 19.03.2027 • 19:00', home: 'SC Stainz 1922', away: 'Junge Gallier Allerheiligen', score: 'vs.', status: 'Auswärtsspiel' },
+                    { date: 'Sa., 07.11.2026 • 16:00', home: 'Junge Gallier Allerheiligen', away: 'FC Lankowitz', score: '0 : 3', status: 'Beendet' }
                 ],
                 table: [
-                    { pos: 1, team: 'USV Gabersdorf', sp: 15, sun: '10/3/2', goals: '33:14', pts: 33 },
-                    { pos: 2, team: 'Junge Gallier Allerheiligen', sp: 15, sun: '9/4/2', goals: '31:16', pts: 31, isOwn: true },
-                    { pos: 3, team: 'SV Gralla', sp: 15, sun: '8/4/3', goals: '28:19', pts: 28 },
-                    { pos: 4, team: 'USV St. Veit', sp: 15, sun: '7/5/3', goals: '24:18', pts: 26 },
-                    { pos: 5, team: 'SV Straß', sp: 15, sun: '6/4/5', goals: '21:22', pts: 22 }
+                    { pos: 1, team: 'USV Ragnitz', sp: 13, td: '+19', pkt: 30 },
+                    { pos: 2, team: 'FC Lankowitz', sp: 13, td: '+19', pkt: 27 },
+                    { pos: 3, team: 'SVU St. Stefan ob Stainz', sp: 13, td: '+13', pkt: 27 },
+                    { pos: 4, team: 'SV Straß', sp: 13, td: '+19', pkt: 26 },
+                    { pos: 5, team: 'GASV Pölfing Brunn', sp: 13, td: '+8', pkt: 25 },
+                    { pos: 6, team: 'ASK Voitsberg Amat.', sp: 13, td: '+20', pkt: 24 },
+                    { pos: 7, team: 'FC St. Nikolai/Sausal', sp: 13, td: '-4', pkt: 16 },
+                    { pos: 8, team: 'Junge Gallier Allerheiligen', sp: 13, td: '+2', pkt: 15, isOwn: true },
+                    { pos: 9, team: 'FV St. Andrä/Höch', sp: 13, td: '-11', pkt: 14 },
+                    { pos: 10, team: 'USV Edelschrott', sp: 13, td: '-15', pkt: 14 }
                 ]
             }
         };
 
         let activeMatchcenterTeam = 'sva';
 
-        function setMatchcenterTeam(teamKey) {
-            activeMatchcenterTeam = teamKey;
+        function setMatchcenterTeam(team) {
+            activeMatchcenterTeam = team;
             renderMatchcenter();
         }
 
         function renderMatchcenter() {
             const data = matchcenterData[activeMatchcenterTeam];
             const btnSva = document.getElementById('mcBtnSva');
-            const btnGallier = document.getElementById('mcBtnGallier');
+            const btnGal = document.getElementById('mcBtnGallier');
 
-            btnSva.className = `px-4 py-2 font-display text-xs sm:text-sm font-bold tracking-widest transition-colors cursor-pointer ${activeMatchcenterTeam === 'sva' ? 'bg-svaYellow text-svaBlack' : 'text-neutral-300 hover:text-white'}`;
-            btnGallier.className = `px-4 py-2 font-display text-xs sm:text-sm font-bold tracking-widest transition-colors cursor-pointer ${activeMatchcenterTeam === 'gallier' ? 'bg-svaYellow text-svaBlack' : 'text-neutral-300 hover:text-white'}`;
+            btnSva.className = `px-4 py-2 font-display text-xs sm:text-sm font-bold tracking-widest transition-colors cursor-pointer ${activeMatchcenterTeam === 'sva' ? 'bg-svaBlack text-svaYellow' : 'text-svaBlack hover:bg-white'}`;
+            btnGal.className = `px-4 py-2 font-display text-xs sm:text-sm font-bold tracking-widest transition-colors cursor-pointer ${activeMatchcenterTeam === 'gallier' ? 'bg-svaBlack text-svaYellow' : 'text-svaBlack hover:bg-white'}`;
 
-            document.getElementById('mcLigaLabel').textContent = data.liga;
+            document.getElementById('mcLeagueBadge').textContent = data.league;
+            document.getElementById('mcOefbLink').href = data.oefbUrl;
 
             document.getElementById('mcMatchesList').innerHTML = data.matches.map(m => `
-                <div class="py-4 flex items-center justify-between gap-4">
-                    <div class="min-w-0">
-                        <span class="text-[10px] font-bold uppercase tracking-widest ${m.isUpcoming ? 'text-svaYellow' : 'text-neutral-400'} block mb-1">
-                            ${m.status} • ${m.date}
-                        </span>
-                        <div class="text-sm font-semibold text-white truncate">${m.home}</div>
-                        <div class="text-sm text-neutral-400 truncate">${m.away}</div>
+                <div class="border ${m.highlight ? 'border-svaBlack bg-svaBlack text-white' : 'border-svaBorder bg-svaGray/50 text-svaBlack'} p-4 flex items-center justify-between gap-4">
+                    <div>
+                        <div class="text-[11px] font-semibold uppercase tracking-widest ${m.highlight ? 'text-svaYellow' : 'text-neutral-500'} mb-1">
+                            ${m.date} • ${m.status}
+                        </div>
+                        <div class="font-display text-base sm:text-lg font-bold tracking-wide">
+                            ${m.home} <span class="${m.highlight ? 'text-svaYellow' : 'text-neutral-400'} mx-1">–</span> ${m.away}
+                        </div>
                     </div>
-                    <div class="font-display text-xl font-bold px-3.5 py-2 flex-shrink-0 ${m.isUpcoming ? 'bg-svaYellow text-svaBlack' : 'bg-svaBlack border border-svaBorderDark text-white'}">
+                    <div class="font-display text-xl font-bold px-3 py-1.5 flex-shrink-0 ${m.highlight ? 'bg-svaYellow text-svaBlack' : 'bg-white border border-svaBorder text-svaBlack'}">
                         ${m.score}
                     </div>
                 </div>
             `).join('');
 
             document.getElementById('mcTableBody').innerHTML = data.table.map(row => `
-                <tr class="${row.isOwn ? 'bg-svaYellow/15 text-white font-semibold' : 'text-neutral-300'}">
-                    <td class="py-3 pr-2 font-display font-bold ${row.isOwn ? 'text-svaYellow' : 'text-neutral-400'}">${row.pos}.</td>
-                    <td class="py-3 px-2">${row.isOwn ? `<span class="text-svaYellow font-bold">${row.team}</span>` : row.team}</td>
-                    <td class="py-3 px-2 text-center">${row.sp}</td>
-                    <td class="py-3 px-2 text-center hidden sm:table-cell text-neutral-400">${row.sun}</td>
-                    <td class="py-3 px-2 text-center">${row.goals}</td>
-                    <td class="py-3 pl-2 text-right font-display font-bold text-base ${row.isOwn ? 'text-svaYellow' : 'text-white'}">${row.pts}</td>
+                <tr class="${row.isOwn ? 'bg-svaYellow/25 font-bold' : 'bg-white hover:bg-svaGray/60'}">
+                    <td class="py-2.5 px-3 font-display font-bold">${row.pos}.</td>
+                    <td class="py-2.5 px-3">${row.team}</td>
+                    <td class="py-2.5 px-2.5 text-center text-neutral-600">${row.sp}</td>
+                    <td class="py-2.5 px-2.5 text-center text-neutral-600">${row.td}</td>
+                    <td class="py-2.5 px-3 text-right font-display font-bold text-base">${row.pkt}</td>
                 </tr>
             `).join('');
         }
 
         /* ---------------------------------------------------------
-           6. KADER (SV ALLERHEILIGEN & JUNGE GALLIER)
+           6. GEMEINSAMER KADER (SAISON 2026/27 – OHNE TEAM-TRENNUNG)
         --------------------------------------------------------- */
-        const kaderData = {
-            sva: [
-                { num: '1', name: 'Lukas Weber', pos: 'Tor', info: 'Rückhalt im Tor • Eigenbau' },
-                { num: '4', name: 'Markus Hofer', pos: 'Abwehr', info: 'Kapitän • Innenverteidigung' },
-                { num: '6', name: 'Tobias Krenn', pos: 'Mittelfeld', info: 'Zentrales Mittelfeld' },
-                { num: '10', name: 'Florian Bauer', pos: 'Mittelfeld', info: 'Spielmacher • Standards' },
-                { num: '9', name: 'Daniel Gruber', pos: 'Sturm', info: 'Mittelstürmer • Topscorer' },
-                { num: '11', name: 'Stefan Pichler', pos: 'Sturm', info: 'Flügelspieler • Tempo' },
-                { num: '5', name: 'Patrick Mayer', pos: 'Abwehr', info: 'Außenverteidiger' },
-                { num: '8', name: 'Jakob Leitner', pos: 'Mittelfeld', info: 'Box-to-Box Mittelfeld' }
-            ],
-            gallier: [
-                { num: '1', name: 'Jonas Fuchs', pos: 'Tor', info: 'Nachwuchstalent • Jahrgang 2006' },
-                { num: '3', name: 'Nico Wagner', pos: 'Abwehr', info: 'Innenverteidiger • Eigenbau' },
-                { num: '7', name: 'Fabian Moser', pos: 'Mittelfeld', info: 'Kapitän Junge Gallier' },
-                { num: '9', name: 'Julian Berger', pos: 'Sturm', info: 'Torjäger • U17-Absolvent' },
-                { num: '14', name: 'David Steiner', pos: 'Mittelfeld', info: 'Offensives Mittelfeld' },
-                { num: '2', name: 'Lukas Eder', pos: 'Abwehr', info: 'Rechtsverteidiger' },
-                { num: '17', name: 'Maximilian Haas', pos: 'Sturm', info: 'Linksaußen' },
-                { num: '6', name: 'Simon Koller', pos: 'Mittelfeld', info: 'Defensives Mittelfeld' }
-            ]
-        };
+        const kaderList = [
+            // Tor
+            { num: '1', name: 'Marino Hamer', pos: 'Tor' },
+            { num: '23', name: 'Luca Gudenus', pos: 'Tor' },
+            { num: '49', name: 'Nicolas Kreuter', pos: 'Tor' },
+            // Abwehr
+            { num: '6', name: 'Goran Kupresak', pos: 'Abwehr' },
+            { num: '7', name: 'Jan-Markus Hiden', pos: 'Abwehr' },
+            { num: '12', name: 'Boris Planeta', pos: 'Abwehr' },
+            { num: '15', name: 'Nino Hartweger', pos: 'Abwehr' },
+            { num: '17', name: 'Denis Tubic', pos: 'Abwehr' },
+            { num: '18', name: 'Lukas Schusteritsch', pos: 'Abwehr' },
+            { num: '22', name: 'Fran Slamberger', pos: 'Abwehr' },
+            { num: '27', name: 'Sebastian Jost', pos: 'Abwehr' },
+            { num: '', name: 'Peter Kurzmann', pos: 'Abwehr' },
+            { num: '', name: 'Mika Tino Otter', pos: 'Abwehr' },
+            { num: '', name: 'Lukas Stark', pos: 'Abwehr' },
+            { num: '', name: 'Jonas Schauer', pos: 'Abwehr' },
+            { num: '', name: 'Jonas Sternad', pos: 'Abwehr' },
+            { num: '', name: 'Philipp Zentner', pos: 'Abwehr' },
+            // Mittelfeld
+            { num: '5', name: 'Cedric Ulrich', pos: 'Mittelfeld' },
+            { num: '8', name: 'Franz Sundl', pos: 'Mittelfeld' },
+            { num: '10', name: 'Sally Preininger', pos: 'Mittelfeld' },
+            { num: '11', name: 'Alen Polanec', pos: 'Mittelfeld' },
+            { num: '14', name: 'Sebastian Spath', pos: 'Mittelfeld' },
+            { num: '19', name: 'Samuel Fruhmann', pos: 'Mittelfeld' },
+            { num: '21', name: 'Emre Koca', pos: 'Mittelfeld' },
+            { num: '37', name: 'Moritz Wolkinger', pos: 'Mittelfeld' },
+            { num: '', name: 'Pascal Zentner', pos: 'Mittelfeld' },
+            { num: '', name: 'Johannes Kumpusch', pos: 'Mittelfeld' },
+            { num: '', name: 'Matei-Matiias Croitor', pos: 'Mittelfeld' },
+            { num: '', name: 'Marvin Jahrbacher', pos: 'Mittelfeld' },
+            // Sturm
+            { num: '9', name: 'Jonas Janetzko', pos: 'Sturm' },
+            { num: '29', name: 'Christian Berger', pos: 'Sturm' },
+            { num: '', name: 'Fynn Kotzbek', pos: 'Sturm' },
+            { num: '', name: 'Martin Kolb', pos: 'Sturm' },
+            // Trainer & Betreuer
+            { num: '', name: 'Zoran Begic', pos: 'Cheftrainer', group: 'Trainer & Betreuer' },
+            { num: '', name: 'Darius Hosseini', pos: 'Co-Trainer', group: 'Trainer & Betreuer' },
+            { num: '', name: 'Willibald Schantl', pos: 'Tormanntrainer', group: 'Trainer & Betreuer' },
+            { num: '', name: 'Maximilian Pacher', pos: 'Sektionsleiter', group: 'Trainer & Betreuer' },
+            { num: '', name: 'Tadej Kuster', pos: 'Masseur', group: 'Trainer & Betreuer' }
+        ];
 
-        const kaderPositions = ['Alle', 'Tor', 'Abwehr', 'Mittelfeld', 'Sturm'];
-        let activeKaderTeam = 'sva';
+        const kaderPositions = ['Alle', 'Tor', 'Abwehr', 'Mittelfeld', 'Sturm', 'Trainer & Betreuer'];
+        const KADER_PREVIEW_LIMIT = 8;
         let activeKaderPos = 'Alle';
-
-        function setKaderTeam(teamKey) {
-            activeKaderTeam = teamKey;
-            activeKaderPos = 'Alle';
-            renderKader();
-        }
+        let modalKaderPos = 'Alle';
 
         function setKaderPosition(pos) {
             activeKaderPos = pos;
             renderKader();
         }
 
+        function renderKaderCard(p, compact = false) {
+            return `
+                <div class="bg-svaBlack text-white border border-svaBorderDark hover:border-svaYellow transition-all duration-300 ${compact ? 'p-4' : 'p-5'} relative overflow-hidden">
+                    ${p.num ? `<span class="font-display ${compact ? 'text-5xl' : 'text-6xl'} font-bold text-white/10 absolute -right-1 -bottom-3 select-none">${p.num}</span>` : ''}
+                    <span class="inline-block bg-svaYellow text-svaBlack font-display text-[11px] font-bold tracking-widest px-2.5 py-0.5 ${compact ? 'mb-2' : 'mb-3'}">
+                        ${p.num ? `#${p.num} • ` : ''}${p.pos}
+                    </span>
+                    <h3 class="font-display ${compact ? 'text-lg' : 'text-xl'} font-bold tracking-wide text-white relative z-10">${p.name}</h3>
+                </div>
+            `;
+        }
+
         function renderKader() {
-            const btnSva = document.getElementById('kaderBtnSva');
-            const btnGallier = document.getElementById('kaderBtnGallier');
-
-            btnSva.className = `px-4 py-2 font-display text-xs sm:text-sm font-bold tracking-widest transition-colors cursor-pointer ${activeKaderTeam === 'sva' ? 'bg-svaBlack text-svaYellow' : 'text-svaBlack hover:bg-svaGray'}`;
-            btnGallier.className = `px-4 py-2 font-display text-xs sm:text-sm font-bold tracking-widest transition-colors cursor-pointer ${activeKaderTeam === 'gallier' ? 'bg-svaBlack text-svaYellow' : 'text-svaBlack hover:bg-svaGray'}`;
-
             document.getElementById('kaderPositionBar').innerHTML = kaderPositions.map(pos => `
                 <button onclick="setKaderPosition('${pos}')" class="px-4 py-1.5 font-display text-xs font-bold tracking-widest uppercase border transition-colors whitespace-nowrap cursor-pointer ${pos === activeKaderPos ? 'bg-svaYellow text-svaBlack border-svaBlack' : 'bg-white text-svaBlack border-svaBorder hover:border-svaBlack'}">
                     ${pos}
                 </button>
             `).join('');
 
-            const players = kaderData[activeKaderTeam].filter(p => activeKaderPos === 'Alle' || p.pos === activeKaderPos);
-            document.getElementById('kaderGrid').innerHTML = players.map(p => `
-                <div class="bg-white border border-svaBorder hover:border-svaBlack transition-all duration-300 group overflow-hidden">
-                    <div class="bg-svaBlack text-white p-5 relative overflow-hidden">
-                        <span class="font-display text-6xl font-bold text-white/10 absolute -right-1 -bottom-3 select-none">${p.num}</span>
-                        <span class="inline-block bg-svaYellow text-svaBlack font-display text-[11px] font-bold tracking-widest px-2 py-0.5 mb-3">#${p.num} • ${p.pos}</span>
-                        <h3 class="font-display text-xl font-bold tracking-wide text-white relative z-10">${p.name}</h3>
+            const filtered = kaderList.filter(p => {
+                if (activeKaderPos === 'Alle') return true;
+                return (p.group || p.pos) === activeKaderPos;
+            });
+
+            // Auf der Startseite maximal 8 Karten anzeigen, um langes Scrollen zu vermeiden
+            const previewList = filtered.slice(0, KADER_PREVIEW_LIMIT);
+            document.getElementById('kaderGrid').innerHTML = previewList.map(p => renderKaderCard(p, false)).join('');
+
+            const remaining = filtered.length - previewList.length;
+            const actionWrap = document.getElementById('kaderActionWrap');
+            if (actionWrap) {
+                actionWrap.innerHTML = `
+                    <button onclick="openKaderModal('${activeKaderPos}')" class="bg-svaBlack text-svaYellow font-display font-bold text-sm tracking-widest px-8 py-3.5 hover:bg-svaYellow hover:text-svaBlack transition-colors cursor-pointer">
+                        GESAMTEN KADER ANZEIGEN (${kaderList.length}) &rarr;
+                    </button>
+                    ${remaining > 0 ? `<p class="text-xs text-neutral-500 mt-2.5">Es werden ${previewList.length} von ${filtered.length} Einträgen in dieser Ansicht angezeigt.</p>` : ''}
+                `;
+            }
+        }
+
+        function openKaderModal(initialPos = 'Alle') {
+            modalKaderPos = initialPos;
+            document.getElementById('modalSubtitle').textContent = 'UNSERE TEAMS • GESAMTER KADER 2026/27';
+            document.getElementById('modalContent').innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-svaBorder mb-5">
+                    <div>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-svaBlack leading-none">GESAMTER KADER</h2>
+                        <p class="text-xs text-neutral-500 uppercase tracking-widest mt-1.5">SV Allerheiligen &amp; Junge Gallier • Saison 2026/27</p>
                     </div>
-                    <div class="p-4 flex items-center justify-between text-xs text-neutral-600">
-                        <span>${p.info}</span>
-                        <span class="font-display text-svaBlack font-bold">SVA</span>
-                    </div>
+                    <span id="modalKaderCount" class="font-display text-xs font-bold tracking-widest bg-svaGray border border-svaBorder px-3 py-1.5 text-svaBlack self-start sm:self-auto"></span>
                 </div>
+                <div id="modalKaderFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar mb-6"></div>
+                <div id="modalKaderGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5"></div>
+            `;
+            renderModalKader(modalKaderPos);
+            openGenericModal(true);
+        }
+
+        function renderModalKader(pos) {
+            modalKaderPos = pos;
+            const filterBar = document.getElementById('modalKaderFilterBar');
+            const grid = document.getElementById('modalKaderGrid');
+            const countEl = document.getElementById('modalKaderCount');
+            if (!filterBar || !grid) return;
+
+            filterBar.innerHTML = kaderPositions.map(item => `
+                <button onclick="renderModalKader('${item}')" class="px-3.5 py-1.5 font-display text-xs font-bold tracking-widest uppercase border transition-colors whitespace-nowrap cursor-pointer ${item === modalKaderPos ? 'bg-svaYellow text-svaBlack border-svaBlack' : 'bg-white text-svaBlack border-svaBorder hover:border-svaBlack'}">
+                    ${item}
+                </button>
             `).join('');
+
+            const filtered = kaderList.filter(p => {
+                if (modalKaderPos === 'Alle') return true;
+                return (p.group || p.pos) === modalKaderPos;
+            });
+
+            if (countEl) {
+                countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'EINTRAG' : 'EINTRÄGE'}`;
+            }
+            grid.innerHTML = filtered.map(p => renderKaderCard(p, true)).join('');
         }
 
         /* ---------------------------------------------------------
@@ -1768,90 +1795,119 @@
         }
 
         /* ---------------------------------------------------------
-           8. SPONSOREN-KARUSSELL & SPONSOREN-RASTER
+           8. SPONSOREN-KARUSSELL & SPONSOREN-RASTER (OHNE PARTNERARTEN)
         --------------------------------------------------------- */
         const sponsors = [
             {
-                name: 'OGET Pflanzenschutz',
-                category: 'Namenssponsor',
+                name: 'Possehl Spezialbau',
+                website: 'possehl-spezialbau.at',
+                url: 'https://possehl-spezialbau.at/',
+                svg: `<svg class="h-8 max-w-full" viewBox="0 0 210 36" fill="none"><rect x="2" y="5" width="26" height="26" fill="#0D0D0D"/><path d="M8 25V11H16C19 11 21 12.8 21 15.5C21 18.2 19 20 16 20H12V25H8Z" fill="#FFD546"/><text x="36" y="24" fill="#0D0D0D" font-family="Oswald, sans-serif" font-weight="700" font-size="16" letter-spacing="0.8">POSSEHL SPEZIALBAU</text></svg>`
+            },
+            {
+                name: 'OGET Innovations GmbH',
                 website: 'oget.at',
-                url: 'https://www.oget.at',
-                highlight: true,
-                svg: `<svg class="h-9" viewBox="0 0 210 36" fill="none"><rect x="2" y="4" width="28" height="28" fill="#0D0D0D"/><path d="M16 9C11 13 9 18 11 24C16 25 22 22 23 14C20 12 18 10 16 9Z" fill="#FFD546"/><text x="40" y="24" fill="#0D0D0D" font-family="Oswald, sans-serif" font-weight="700" font-size="16" letter-spacing="1">OGET PFLANZENSCHUTZ</text></svg>`
+                url: 'https://www.oget.at/',
+                svg: `<svg class="h-8 max-w-full" viewBox="0 0 220 36" fill="none"><rect x="2" y="5" width="26" height="26" fill="#0D0D0D"/><path d="M15 9C10.5 13 9 18 11 24C16 25 21 22 22 14C19.5 12 17.5 10 15 9Z" fill="#FFD546"/><text x="36" y="24" fill="#0D0D0D" font-family="Oswald, sans-serif" font-weight="700" font-size="16" letter-spacing="0.8">OGET INNOVATIONS</text></svg>`
+            },
+            {
+                name: 'Reinisch Steintechnik',
+                website: 'steinreinisch.at',
+                url: 'https://www.steinreinisch.at/',
+                svg: `<svg class="h-8 max-w-full" viewBox="0 0 220 36" fill="none"><polygon points="15,4 28,12 24,30 6,30 2,12" fill="#0D0D0D"/><polygon points="15,10 21,15 19,25 11,25 9,15" fill="#FFD546"/><text x="36" y="24" fill="#0D0D0D" font-family="Oswald, sans-serif" font-weight="700" font-size="16" letter-spacing="0.8">REINISCH STEINTECHNIK</text></svg>`
             },
             {
                 name: 'Raiffeisen',
-                category: 'Namenssponsor',
                 website: 'raiffeisen.at',
-                url: 'https://www.raiffeisen.at',
-                highlight: true,
-                svg: `<svg class="h-9" viewBox="0 0 185 36" fill="none"><rect x="2" y="4" width="28" height="28" fill="#FFD546"/><path d="M8 10L24 26M24 10L8 26" stroke="#0D0D0D" stroke-width="3.5"/><text x="40" y="24" fill="#0D0D0D" font-family="Oswald, sans-serif" font-weight="700" font-size="17" letter-spacing="1">RAIFFEISEN</text></svg>`
+                url: 'https://www.raiffeisen.at/',
+                svg: `<svg class="h-8 max-w-full" viewBox="0 0 165 36" fill="none"><rect x="2" y="5" width="26" height="26" fill="#FFD546"/><path d="M8 11L22 25M22 11L8 25" stroke="#0D0D0D" stroke-width="3.5"/><text x="36" y="24" fill="#0D0D0D" font-family="Oswald, sans-serif" font-weight="700" font-size="17" letter-spacing="1">RAIFFEISEN</text></svg>`
             },
             {
-                name: 'Steirer Bräu',
-                category: 'Premium-Partner',
-                website: 'steirerbraeu.at',
-                url: 'https://www.steirerbraeu.at',
-                svg: `<svg class="h-8" viewBox="0 0 180 36" fill="none"><circle cx="18" cy="18" r="14" stroke="#0D0D0D" stroke-width="3"/><circle cx="18" cy="18" r="5" fill="#FFD546"/><text x="40" y="24" fill="#0D0D0D" font-family="Oswald, sans-serif" font-weight="700" font-size="17" letter-spacing="1">STEIRER BRÄU</text></svg>`
+                name: 'Energie Steiermark',
+                website: 'e-steiermark.com',
+                url: 'https://www.e-steiermark.com/',
+                svg: `<svg class="h-8 max-w-full" viewBox="0 0 210 36" fill="none"><path d="M18 4L6 20H16L12 32L26 16H16L18 4Z" fill="#FFD546" stroke="#0D0D0D" stroke-width="2"/><text x="36" y="24" fill="#0D0D0D" font-family="Oswald, sans-serif" font-weight="700" font-size="16" letter-spacing="0.8">ENERGIE STEIERMARK</text></svg>`
             },
             {
-                name: 'ProSport Teamwear',
-                category: 'Ausrüster',
-                website: 'prosport-teamwear.at',
-                url: 'https://www.prosport-teamwear.at',
-                svg: `<svg class="h-8" viewBox="0 0 180 36" fill="none"><path d="M4 28L16 8H28L16 28H4Z" fill="#0D0D0D"/><path d="M18 28L26 14H34L26 28H18Z" fill="#FFD546"/><text x="42" y="24" fill="#0D0D0D" font-family="Oswald, sans-serif" font-weight="700" font-size="17" letter-spacing="1">PROSPORT</text></svg>`
+                name: 'Jako AG',
+                website: 'jako.com',
+                url: 'https://www.jako.com/',
+                svg: `<svg class="h-8 max-w-full" viewBox="0 0 150 36" fill="none"><rect x="2" y="6" width="26" height="24" fill="#0D0D0D"/><circle cx="10" cy="18" r="3" fill="#FFD546"/><circle cx="20" cy="18" r="3" fill="#FFD546"/><text x="36" y="24" fill="#0D0D0D" font-family="Oswald, sans-serif" font-weight="700" font-size="17" letter-spacing="1">JAKO AG</text></svg>`
             },
             {
-                name: 'Wildon Bau GmbH',
-                category: 'Partner',
-                website: 'wildon-bau.at',
-                url: 'https://www.wildon-bau.at',
-                svg: `<svg class="h-8" viewBox="0 0 180 36" fill="none"><rect x="4" y="14" width="10" height="16" fill="#0D0D0D"/><rect x="17" y="6" width="12" height="24" fill="#FFD546"/><text x="38" y="24" fill="#0D0D0D" font-family="Oswald, sans-serif" font-weight="700" font-size="17" letter-spacing="1">WILDON BAU</text></svg>`
+                name: 'Sport Überbacher',
+                website: 'sport-ueberbacher.at',
+                url: 'https://sport-ueberbacher.at/',
+                svg: `<svg class="h-8 max-w-full" viewBox="0 0 210 36" fill="none"><path d="M4 28L14 8H24L14 28H4Z" fill="#0D0D0D"/><path d="M16 28L23 14H31L24 28H16Z" fill="#FFD546"/><text x="38" y="24" fill="#0D0D0D" font-family="Oswald, sans-serif" font-weight="700" font-size="16" letter-spacing="0.8">SPORT ÜBERBACHER</text></svg>`
             },
             {
-                name: 'Autohaus Süd',
-                category: 'Mobilitätspartner',
-                website: 'autohaus-sued.at',
-                url: 'https://www.autohaus-sued.at',
-                svg: `<svg class="h-8" viewBox="0 0 180 36" fill="none"><polygon points="18,4 34,30 2,30" fill="#0D0D0D"/><polygon points="18,13 26,27 10,27" fill="#FFD546"/><text x="42" y="24" fill="#0D0D0D" font-family="Oswald, sans-serif" font-weight="700" font-size="17" letter-spacing="1">AUTOHAUS SÜD</text></svg>`
+                name: "Auto Jolly's",
+                website: 'jolly-reifen-diskont.at',
+                url: 'https://jolly-reifen-diskont.at/',
+                svg: `<svg class="h-8 max-w-full" viewBox="0 0 175 36" fill="none"><circle cx="15" cy="18" r="12" stroke="#0D0D0D" stroke-width="4"/><circle cx="15" cy="18" r="4.5" fill="#FFD546"/><text x="36" y="24" fill="#0D0D0D" font-family="Oswald, sans-serif" font-weight="700" font-size="17" letter-spacing="0.8">AUTO JOLLY'S</text></svg>`
             },
             {
-                name: 'Energie Graz-Land',
-                category: 'Partner',
-                website: 'energie-sued.at',
-                url: 'https://www.energie-sued.at',
-                svg: `<svg class="h-8" viewBox="0 0 180 36" fill="none"><path d="M20 4L8 20H18L14 32L28 16H18L20 4Z" fill="#FFD546" stroke="#0D0D0D" stroke-width="2"/><text x="38" y="24" fill="#0D0D0D" font-family="Oswald, sans-serif" font-weight="700" font-size="17" letter-spacing="1">ENERGIE SÜD</text></svg>`
+                name: 'Interporsche Graz-Liebenau',
+                website: 'porscheinterauto.at',
+                url: 'https://www.porscheinterauto.at/standorte/porsche-graz-liebenau',
+                svg: `<svg class="h-8 max-w-full" viewBox="0 0 235 36" fill="none"><polygon points="15,4 28,28 2,28" fill="#0D0D0D"/><polygon points="15,12 22,25 8,25" fill="#FFD546"/><text x="36" y="24" fill="#0D0D0D" font-family="Oswald, sans-serif" font-weight="700" font-size="15" letter-spacing="0.6">INTERPORSCHE LIEBENAU</text></svg>`
             },
             {
-                name: 'Gasthof zur Linde',
-                category: 'Gastro-Partner',
-                website: 'gasthof-linde.at',
-                url: 'https://www.gasthof-linde.at',
-                svg: `<svg class="h-8" viewBox="0 0 180 36" fill="none"><rect x="4" y="16" width="26" height="12" fill="#0D0D0D"/><path d="M2 16L17 5L32 16H2Z" fill="#FFD546"/><text x="40" y="24" fill="#0D0D0D" font-family="Oswald, sans-serif" font-weight="700" font-size="17" letter-spacing="1">GASTHOF LINDE</text></svg>`
+                name: 'Admiral Sportwetten',
+                website: 'admiral.at',
+                url: 'https://www.admiral.at/',
+                svg: `<svg class="h-8 max-w-full" viewBox="0 0 215 36" fill="none"><rect x="2" y="5" width="26" height="26" fill="#0D0D0D"/><polygon points="15,9 17.5,15.5 24,15.5 18.8,19.5 20.8,26 15,22 9.2,26 11.2,19.5 6,15.5 12.5,15.5" fill="#FFD546"/><text x="36" y="24" fill="#0D0D0D" font-family="Oswald, sans-serif" font-weight="700" font-size="16" letter-spacing="0.8">ADMIRAL SPORTWETTEN</text></svg>`
+            },
+            {
+                name: 'Hohl-Hendl GmbH',
+                website: 'hohl-diegrillerei.at',
+                url: 'https://hohl-diegrillerei.at/',
+                svg: `<svg class="h-8 max-w-full" viewBox="0 0 195 36" fill="none"><circle cx="15" cy="18" r="13" fill="#0D0D0D"/><path d="M10 21C10 15 15 11 20 13C19 18 16 22 10 21Z" fill="#FFD546"/><text x="36" y="24" fill="#0D0D0D" font-family="Oswald, sans-serif" font-weight="700" font-size="16" letter-spacing="0.8">HOHL-HENDL GMBH</text></svg>`
+            },
+            {
+                name: 'Schwarz Reise GmbH',
+                website: 'busreisen-schwarz.at',
+                url: 'https://www.busreisen-schwarz.at/',
+                svg: `<svg class="h-8 max-w-full" viewBox="0 0 205 36" fill="none"><rect x="2" y="9" width="26" height="16" rx="2" fill="#0D0D0D"/><rect x="5" y="12" width="20" height="6" fill="#FFD546"/><circle cx="8" cy="27" r="2.5" fill="#0D0D0D"/><circle cx="22" cy="27" r="2.5" fill="#0D0D0D"/><text x="36" y="24" fill="#0D0D0D" font-family="Oswald, sans-serif" font-weight="700" font-size="16" letter-spacing="0.8">SCHWARZ REISE GMBH</text></svg>`
+            },
+            {
+                name: 'Trummler Schädlingsbekämpfung GmbH',
+                website: 'trummler-schaedlingsfrei.at',
+                url: 'https://www.trummler-schaedlingsfrei.at/',
+                svg: `<svg class="h-8 max-w-full" viewBox="0 0 210 36" fill="none"><path d="M15 4L27 10V20C27 26 21.5 30 15 32C8.5 30 3 26 3 20V10L15 4Z" fill="#0D0D0D"/><path d="M11 18L14 21L20 14" stroke="#FFD546" stroke-width="3" stroke-linecap="square"/><text x="36" y="24" fill="#0D0D0D" font-family="Oswald, sans-serif" font-weight="700" font-size="16" letter-spacing="0.8">TRUMMLER GMBH</text></svg>`
+            },
+            {
+                name: 'Colas GmbH',
+                website: 'colas.at',
+                url: 'https://www.colas.at/',
+                svg: `<svg class="h-8 max-w-full" viewBox="0 0 165 36" fill="none"><rect x="2" y="6" width="26" height="24" fill="#FFD546"/><path d="M6 26L14 10H18L10 26H6ZM16 26L24 10H26L18 26H16Z" fill="#0D0D0D"/><text x="36" y="24" fill="#0D0D0D" font-family="Oswald, sans-serif" font-weight="700" font-size="17" letter-spacing="1">COLAS GMBH</text></svg>`
+            },
+            {
+                name: 'CDS Polymere GmbH & Co KG',
+                website: 'cds-polymere.de',
+                url: 'https://www.cds-polymere.de/',
+                svg: `<svg class="h-8 max-w-full" viewBox="0 0 195 36" fill="none"><polygon points="15,4 27,11 27,25 15,32 3,25 3,11" fill="#0D0D0D"/><polygon points="15,10 22,14 22,22 15,26 8,22 8,14" fill="#FFD546"/><text x="36" y="24" fill="#0D0D0D" font-family="Oswald, sans-serif" font-weight="700" font-size="16" letter-spacing="0.8">CDS POLYMERE</text></svg>`
             }
         ];
 
         function renderSponsors() {
             // 1. Endlos-Karussell direkt unter der Slideshow
             const marqueeHTML = sponsors.map(s => `
-                <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="sponsor-item px-10 py-2.5 border-r border-svaBorder flex items-center justify-center relative group cursor-pointer" title="${s.name} – ${s.website}">
+                <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="sponsor-item px-9 py-2.5 border-r border-svaBorder flex items-center justify-center relative group cursor-pointer" title="${s.name} – ${s.website}">
                     ${s.svg}
                     <span class="absolute bottom-0 inset-x-6 h-0.5 bg-svaYellow scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
                 </a>
             `).join('');
             document.getElementById('sponsorTrack').innerHTML = marqueeHTML + marqueeHTML;
 
-            // 2. Vollständiges Sponsoren-Raster unter dem Menüpunkt "Sponsoren"
+            // 2. Einheitliches Sponsoren-Raster ohne Partnerarten-Unterteilung
             document.getElementById('sponsorGrid').innerHTML = sponsors.map(s => `
-                <div class="bg-white border ${s.highlight ? 'border-svaBlack shadow-md' : 'border-svaBorder'} hover:border-svaBlack transition-all duration-300 flex flex-col justify-between group">
+                <div class="bg-white border border-svaBorder hover:border-svaBlack transition-all duration-300 flex flex-col justify-between group">
                     <div class="p-6 flex flex-col items-center text-center">
-                        <span class="self-start text-[10px] font-bold uppercase tracking-[0.18em] px-2.5 py-0.5 mb-5 ${s.highlight ? 'bg-svaYellow text-svaBlack' : 'bg-svaGray text-neutral-600'}">
-                            ${s.category}
-                        </span>
                         <div class="h-20 w-full flex items-center justify-center px-2 mb-4 transition-transform duration-300 group-hover:scale-105">
                             ${s.svg}
                         </div>
-                        <h3 class="font-display text-xl font-bold text-svaBlack tracking-wide">${s.name}</h3>
+                        <h3 class="font-display text-lg sm:text-xl font-bold text-svaBlack tracking-wide leading-snug">${s.name}</h3>
                     </div>
                     <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 border-t border-svaBorder bg-svaGray/60 group-hover:bg-svaBlack group-hover:text-svaYellow transition-colors flex items-center justify-between text-xs font-semibold tracking-wider text-svaBlack">
                         <span class="truncate">${s.website}</span>
@@ -1933,32 +1989,30 @@
         function openMatchdayModal(team) {
             const isSva = team === 'sva';
             const matchDateFormatted = formatMatchDate(isSva ? match1Date : match2Date);
+            const oefbUrl = isSva
+                ? 'https://vereine.oefb.at/UsvOGETPflanzenschutzAllerheiligenW/Mannschaften/Saison-2026-27/KM/Spiele'
+                : 'https://vereine.oefb.at/UsvOGETPflanzenschutzAllerheiligenW/Mannschaften/Saison-2026-27/KM-II/Spiele';
+
             document.getElementById('modalSubtitle').textContent = isSva ? 'MATCHDAY • KAMPFMANNSCHAFT I' : 'MATCHDAY • KAMPFMANNSCHAFT II';
             document.getElementById('modalContent').innerHTML = `
                 <div class="bg-svaBlack text-white p-5 mb-6 border-l-4 border-svaYellow">
-                    <span class="text-xs text-svaYellow font-bold uppercase tracking-widest block mb-1">${isSva ? 'Nächstes Heimspiel • Runde 18' : 'Nächstes Heimspiel • Runde 16'}</span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold">${isSva ? 'SV ALLERHEILIGEN VS. SC KALSDORF' : 'JUNGE GALLIER ALLERHEILIGEN VS. USV GABERSDORF'}</h2>
+                    <span class="text-xs text-svaYellow font-bold uppercase tracking-widest block mb-1">${isSva ? 'Frühjahrsauftakt • Regionalliga Süd' : 'Frühjahrsauftakt • Gebietsliga West'}</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold">${isSva ? 'SV ALLERHEILIGEN VS. ATSV WOLFSBERG' : 'JUNGE GALLIER ALLERHEILIGEN VS. SV STRASS'}</h2>
                     <p class="text-xs text-neutral-300 mt-1.5 font-semibold">${matchDateFormatted} • Sportstadion Allerheiligen</p>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
-                    <div class="border border-svaBorder p-4">
-                        <h3 class="font-display text-base font-bold text-svaBlack mb-2">EINTRITT (MUSTER)</h3>
-                        <ul class="space-y-1.5 text-neutral-600 text-xs sm:text-sm">
-                            <li class="flex justify-between"><span>Vollpreis:</span><strong class="text-svaBlack">${isSva ? '€ 10,00' : '€ 6,00'}</strong></li>
-                            <li class="flex justify-between"><span>Ermäßigt:</span><strong class="text-svaBlack">${isSva ? '€ 7,00' : '€ 4,00'}</strong></li>
-                            <li class="flex justify-between"><span>Jugendliche bis 15 J.:</span><strong class="text-svaBlack">Frei</strong></li>
-                        </ul>
-                    </div>
-                    <div class="border border-svaBorder p-4">
-                        <h3 class="font-display text-base font-bold text-svaBlack mb-2">ANFAHRT & KANTINE</h3>
-                        <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">Sportstadion Allerheiligen, 8412 Allerheiligen bei Wildon. Kostenlose Parkplätze direkt beim Stadion.</p>
-                    </div>
-                </div>
+                <a href="${oefbUrl}" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-svaBlack text-svaYellow font-display font-bold text-sm tracking-widest py-3.5 px-6 hover:bg-svaYellow hover:text-svaBlack transition-colors">
+                    OFFIZIELLEN ÖFB-SPIELPLAN ÖFFNEN &#8599;
+                </a>
             `;
             openGenericModal();
         }
 
-        function openGenericModal() {
+        function openGenericModal(wide = false) {
+            const panel = document.getElementById('genericModalPanel');
+            if (panel) {
+                panel.classList.toggle('max-w-4xl', wide);
+                panel.classList.toggle('max-w-2xl', !wide);
+            }
             document.getElementById('genericModal').classList.add('open');
             document.body.style.overflow = 'hidden';
         }
